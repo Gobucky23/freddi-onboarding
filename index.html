@@ -89,7 +89,7 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 </template>
 
 <template id="t-ready">
-<p>Check off each item you have ready. You can't continue until all five are checked.</p>
+<p>Kalshi asks for these when you sign up. Check off each item you have ready. You can't continue until all five are checked.</p>
 <label class="check"><input type="checkbox" class="need" id="need1"><span><strong>A U.S. home address.</strong> Kalshi does not accept PO boxes.</span></label>
 <label class="check"><input type="checkbox" class="need" id="need2"><span><strong>Your Social Security Number.</strong> Kalshi is federally regulated and must verify your identity.</span></label>
 <label class="check"><input type="checkbox" class="need" id="need3"><span><strong>A driver's license or passport.</strong> For the same reason.</span></label>
@@ -361,8 +361,8 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 {
 const S=[
 {id:'welcome',p:'Getting Started',t:'Welcome To Freddie',n:'Let\'s Start'},
-{id:'ready',p:'Getting Started',t:'Have These Ready',gate:()=>[...document.querySelectorAll('.need')].every(c=>c.checked)},
 {id:'have',p:'Part 1: Create Your Kalshi Account',t:'Do You Already Have A Kalshi Account?',n:'Next',gate:()=>!!st.have},
+{id:'ready',p:'Part 1: Create Your Kalshi Account',t:'Have These Ready',k:1,gate:()=>[...document.querySelectorAll('.need')].every(c=>c.checked)},
 {id:'signup',p:'Part 1: Create Your Kalshi Account',t:'Open Your Kalshi Sign-Up Link',k:1},
 {id:'details',p:'Part 1: Create Your Kalshi Account',t:'Enter Your Details And Codes',k:1},
 {id:'verify',p:'Part 1: Create Your Kalshi Account',t:'Verify Your Identity',k:1},
