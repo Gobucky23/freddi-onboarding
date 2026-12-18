@@ -3,13 +3,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Freddie Setup</title>
-<meta name="claude:search" content="A step-by-step setup wizard that walks a new participant through creating a Kalshi account, connecting it to the Freddie the Bet Bot on Telegram, choosing a risk mode and settings, and starting. One step per screen with a progress bar and an I Did It, Next button, similar to tax-filing software interviews.">
+<meta name="claude:search" content="A step-by-step setup wizard that walks a new participant through creating a Kalshi account, connecting it to the Freddie the Bet Bot on Telegram, choosing a risk mode and settings, and starting. One step per screen with a progress bar and a Next button, similar to tax-filing software interviews.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#eef2ff,#0a0d18);--card:light-dark(#ffffff,#141a2e);--ink:light-dark(#11131a,#e9ecf6);--mute:light-dark(#555b6e,#a3aac0);--line:light-dark(#d5dcf2,#2a3354);--blue:#1240e0;--blue2:light-dark(#1240e0,#7d9bff);--soft:light-dark(#eef2ff,#1b2342);--warn:light-dark(#fff3d6,#3a2e10);--warnline:light-dark(#e2b84a,#a8822a);--red:light-dark(#b3261e,#ff8a80);--ok:light-dark(#11734b,#6ee7b0)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0}
 a{color:var(--blue2)}
@@ -74,7 +75,7 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 <main>
 <div><button class="menu" id="menu" aria-expanded="false">All Steps</button><nav id="nav"></nav></div>
 <section class="card" aria-live="polite"><div class="part" id="part"></div><h2 id="title" tabindex="-1"></h2><div id="body"></div>
-<div class="btns"><button class="back" id="back">Back</button><button class="next" id="next">I Did It, Next</button></div></section>
+<div class="btns"><button class="back" id="back">Back</button><button class="next" id="next">Next</button></div></section>
 </main>
 
 <template id="t-welcome">
@@ -222,7 +223,7 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 </template>
 
 <template id="t-mode">
-<p>Each mode is a fixed set of rules that decides how boldly Freddie trades. Medium is the default. You can change modes at any time by texting Freddie, and a change applies to new trades only.</p>
+<p>Each mode is a fixed set of rules that decides how boldly Freddie trades. Medium is the default and is already selected. You can read about each mode in detail in the sections below the choices. You can change modes at any time by texting Freddie, and a change applies to new trades only.</p>
 <div class="modes">
 <label class="mode"><input type="radio" name="mode" value="low" id="mode-low"><h3>Low</h3><p><strong>How it trades:</strong> The fewest trades, placed late in games on the strongest favorites. Sells a large part of a position quickly when a game turns.</p><p><strong>Biggest risk:</strong> Slower growth. A late upset can still cost a large part of the account.</p></label>
 <label class="mode"><input type="radio" name="mode" value="medium" id="mode-medium"><h3>Medium (Default)</h3><p><strong>How it trades:</strong> More trades than Low, starting earlier in games, on a wider range of favorites.</p><p><strong>Biggest risk:</strong> Earlier trades give a game more time to turn. One upset can cost a large part of the account.</p></label>
@@ -360,29 +361,29 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 <script>
 {
 const S=[
-{id:'welcome',p:'Getting Started',t:'Welcome To Freddie',n:'Let\'s Start'},
-{id:'have',p:'Part 1: Create Your Kalshi Account',t:'Do You Already Have A Kalshi Account?',n:'Next',gate:()=>!!st.have},
+{id:'welcome',p:'Getting Started',t:'Welcome To Freddie'},
+{id:'have',p:'Part 1: Create Your Kalshi Account',t:'Do You Already Have A Kalshi Account?',gate:()=>!!st.have},
 {id:'ready',p:'Part 1: Create Your Kalshi Account',t:'Have These Ready',k:1,gate:()=>[...document.querySelectorAll('.need')].every(c=>c.checked)},
 {id:'signup',p:'Part 1: Create Your Kalshi Account',t:'Open Your Kalshi Sign-Up Link',k:1},
 {id:'details',p:'Part 1: Create Your Kalshi Account',t:'Enter Your Details And Codes',k:1},
 {id:'verify',p:'Part 1: Create Your Kalshi Account',t:'Verify Your Identity',k:1},
-{id:'approve',p:'Part 1: Create Your Kalshi Account',t:'Wait For Approval',n:'I\'m Approved, Next',k:1},
-{id:'telegram',p:'Part 2: Connect Freddie',t:'Get Telegram And Say Hi To Freddie',n:'Freddie Replied, Next'},
-{id:'computer',p:'Part 2: Connect Freddie',t:'Move To Your Computer',n:'I\'m On My Computer, Next'},
+{id:'approve',p:'Part 1: Create Your Kalshi Account',t:'Wait For Approval',k:1},
+{id:'telegram',p:'Part 2: Connect Freddie',t:'Get Telegram And Say Hi To Freddie'},
+{id:'computer',p:'Part 2: Connect Freddie',t:'Move To Your Computer'},
 {id:'login',p:'Part 2: Connect Freddie',t:'Log In To Kalshi'},
 {id:'create',p:'Part 2: Connect Freddie',t:'Create An API Key Named Bot Setup'},
-{id:'shown',p:'Part 2: Connect Freddie',t:'Leave Your Key On Screen',n:'Got It, Next'},
+{id:'shown',p:'Part 2: Connect Freddie',t:'Leave Your Key On Screen'},
 {id:'paste',p:'Part 2: Connect Freddie',t:'Text setup And Paste Your Key'},
-{id:'allset',p:'Part 2: Connect Freddie',t:'Wait For All Set',n:'Freddie Said All Set, Next'},
+{id:'allset',p:'Part 2: Connect Freddie',t:'Wait For All Set'},
 {id:'keys',p:'Part 2: Connect Freddie',t:'Check Your API Keys'},
-{id:'how',p:'Part 3: Start Trading',t:'How Freddie Works',n:'I Read It, Next'},
-{id:'mode',p:'Part 3: Start Trading',t:'Choose Your Mode',n:'Next',gate:()=>!!st.mode},
-{id:'risks',p:'Part 3: Start Trading',t:'Risks That Apply To Every Mode',n:'I Read Them, Next'},
+{id:'how',p:'Part 3: Start Trading',t:'How Freddie Works'},
+{id:'mode',p:'Part 3: Start Trading',t:'Choose Your Mode',gate:()=>!!st.mode},
+{id:'risks',p:'Part 3: Start Trading',t:'Risks That Apply To Every Mode'},
 {id:'deposit',p:'Part 3: Start Trading',t:'Deposit Money'},
-{id:'settings',p:'Part 3: Start Trading',t:'Pick Your Settings',n:'Next'},
+{id:'settings',p:'Part 3: Start Trading',t:'Pick Your Settings'},
 {id:'send',p:'Part 3: Start Trading',t:'Text Your Settings To Freddie'},
-{id:'ack',p:'Part 3: Start Trading',t:'Your Acknowledgment',n:'Next',gate:()=>!!st.ack},
-{id:'start',p:'Part 3: Start Trading',t:'Text start',n:'Freddie Is On, Finish'},
+{id:'ack',p:'Part 3: Start Trading',t:'Your Acknowledgment',gate:()=>!!st.ack},
+{id:'start',p:'Part 3: Start Trading',t:'Text start',n:'Finish'},
 {id:'done',p:'Day To Day',t:'You\'re All Set',n:null}
 ];
 const Q=new URLSearchParams(location.search);
@@ -391,7 +392,7 @@ const NAME=(Q.get('n')||'').slice(0,60);
 const BOT=CODE?'https://t.me/FreddietheBetBot?start='+CODE:'';
 document.getElementById('who').textContent=NAME?'Prepared For '+NAME:'';
 const KEY='freddie-setup-'+(CODE||'none');
-let st={i:0,done:[],mode:'',have:'',ack:false,set:{mode:'medium',bb:'on',fb:'on',largest:2500,bank:'all',bankamt:500,stop:'on'}};
+let st={i:0,done:[],mode:'medium',have:'',ack:false,set:{mode:'medium',bb:'on',fb:'on',largest:2500,bank:'all',bankamt:500,stop:'on'}};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st=Object.assign(st,s,{set:Object.assign(st.set,s.set||{})})}catch(e){}
 const $=i=>document.getElementById(i);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
@@ -412,7 +413,7 @@ function gate(){const s=S[st.i];$('next').disabled=!!(s.gate&&!s.gate())}
 function show(focus){const s=S[st.i];
  $('part').textContent=s.p;$('title').textContent=s.t;
  $('body').innerHTML=$('t-'+s.id).innerHTML;
- $('next').textContent=s.n===undefined?'I Did It, Next':(s.n||'');$('next').hidden=s.n===null;
+ $('next').textContent=s.n===undefined?'Next':(s.n||'');$('next').hidden=s.n===null;
  $('back').style.visibility=st.i?'visible':'hidden';
  const vis=S.filter(visible),pos=vis.indexOf(s);$('bar').style.width=Math.round(pos/(vis.length-1)*100)+'%';
  document.querySelectorAll('[data-link=bot]').forEach(a=>{if(BOT)a.href=BOT;else a.hidden=true});document.querySelectorAll('[data-nobot]').forEach(e=>e.hidden=!!BOT);
