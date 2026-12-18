@@ -78,7 +78,7 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 </main>
 
 <template id="t-welcome">
-<p>This page walks you through setting up Freddie, one step at a time. Each screen tells you what to do. When you've done it, tap the button at the bottom to go to the next step.</p>
+<p>This page walks you through setting up Freddie, one step at a time.</p>
 <p>Your personal Freddie the Bet Bot link is built into the step that uses it, so please don't share your copy of this page's link with anyone.</p>
 <table><thead><tr><th>Part</th><th>Your Time</th></tr></thead><tbody>
 <tr><td>Part 1: Create Your Kalshi Account</td><td>10 minutes, plus up to a day for Kalshi's approval</td></tr>
@@ -89,11 +89,11 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 </template>
 
 <template id="t-ready">
-<p>Check off each item you have ready. You can't continue until all five are checked.</p>
+<p>Kalshi asks for these when you sign up. Check off each item you have ready. You can't continue until all five are checked.</p>
 <label class="check"><input type="checkbox" class="need" id="need1"><span><strong>A U.S. home address.</strong> Kalshi does not accept PO boxes.</span></label>
 <label class="check"><input type="checkbox" class="need" id="need2"><span><strong>Your Social Security Number.</strong> Kalshi is federally regulated and must verify your identity.</span></label>
 <label class="check"><input type="checkbox" class="need" id="need3"><span><strong>A driver's license or passport.</strong> For the same reason.</span></label>
-<label class="check"><input type="checkbox" class="need" id="need4"><span><strong>A bank account.</strong> To deposit and withdraw money.</span></label>
+<label class="check"><input type="checkbox" class="need" id="need4"><span><strong>Your online banking login.</strong> Kalshi links your checking account through Plaid or Aeropay: you pick your bank and sign in with your online banking username and password, so you don't type account numbers. The account must be in your name.</span></label>
 <label class="check"><input type="checkbox" class="need" id="need5"><span><strong>A smartphone and a computer.</strong> The phone for Kalshi and Telegram, the computer for Part 2.</span></label>
 </template>
 
@@ -261,9 +261,9 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 <p>Deposit only money you can afford to lose entirely. Freddie trades from your main Kalshi balance, so there's nothing to move after you deposit.</p>
 <div class="do"><strong>Do This In The Kalshi App</strong>
 <ol type="a">
-<li>Tap Deposit.</li>
-<li>Link your bank account if you haven't already.</li>
-<li>Choose a method and enter the amount. The minimum deposit is $10.</li>
+<li>Tap Add Funds and choose bank transfer.</li>
+<li>Kalshi sends you to Plaid or Aeropay to link your bank. Search for your bank, sign in with your online banking username and password, and pick your checking account. The account must be in your name. You only do this once.</li>
+<li>Enter the amount and confirm. The minimum deposit is $10.</li>
 </ol></div>
 <table><thead><tr><th>Method</th><th>Kalshi Fee</th><th>Speed</th></tr></thead><tbody>
 <tr><td>Bank transfer (recommended)</td><td>None</td><td>Usually 4-5 business days</td></tr>
@@ -271,7 +271,7 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 <tr><td>Debit card</td><td>Up to 2%</td><td>Fast</td></tr>
 <tr><td>Wire</td><td>None, $1,000 minimum</td><td>Same day</td></tr>
 </tbody></table>
-<p class="small">Check the Kalshi app for current fees before depositing. You can continue while your deposit clears; Freddie waits for the cash to arrive.</p>
+<p class="small">If linking fails, turn off any VPN and try again in an hour or two. Source: <a href="https://help.kalshi.com/en/articles/13823793-link-a-bank-account" target="_blank" rel="noopener">Kalshi Help Center, Link A Bank Account</a>. Check the Kalshi app for current fees before depositing. You can continue while your deposit clears; Freddie waits for the cash to arrive.</p>
 </template>
 
 <template id="t-settings">
@@ -361,8 +361,8 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 {
 const S=[
 {id:'welcome',p:'Getting Started',t:'Welcome To Freddie',n:'Let\'s Start'},
-{id:'ready',p:'Getting Started',t:'Have These Ready',gate:()=>[...document.querySelectorAll('.need')].every(c=>c.checked)},
 {id:'have',p:'Part 1: Create Your Kalshi Account',t:'Do You Already Have A Kalshi Account?',n:'Next',gate:()=>!!st.have},
+{id:'ready',p:'Part 1: Create Your Kalshi Account',t:'Have These Ready',k:1,gate:()=>[...document.querySelectorAll('.need')].every(c=>c.checked)},
 {id:'signup',p:'Part 1: Create Your Kalshi Account',t:'Open Your Kalshi Sign-Up Link',k:1},
 {id:'details',p:'Part 1: Create Your Kalshi Account',t:'Enter Your Details And Codes',k:1},
 {id:'verify',p:'Part 1: Create Your Kalshi Account',t:'Verify Your Identity',k:1},
