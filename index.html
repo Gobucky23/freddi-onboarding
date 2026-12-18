@@ -213,7 +213,7 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 </template>
 
 <template id="t-how">
-<p>Freddie places trades on basketball and football games while they are in progress. It buys teams that are ahead and very likely to win, at prices close to $1 per contract, so each trade risks a large amount to win a small one. Freddie holds each position until the game ends, or sells early if a win no longer looks likely. It does not trade on games before they start.</p>
+<p>Freddie places trades on basketball games (NBA and NCAA men's and women's) while they are in progress. Football isn't available yet. It buys teams that are ahead and very likely to win, at prices close to $1 per contract, so each trade risks a large amount to win a small one. Freddie holds each position until the game ends, or sells early if a win no longer looks likely. It does not trade on games before they start.</p>
 <p>Each market is a yes-or-no question, such as whether a team will win a game. A contract costs between 1 cent and 99 cents and pays $1 if the answer is yes and nothing if the answer is no. A contract bought at 95 cents earns 5 cents if it wins and loses 95 cents if it loses.</p>
 <p>Freddie trades in your own Kalshi account, with your own money, so every trade appears in the Kalshi app. It can place and cancel trades, but it cannot deposit, withdraw or move your money. No one else ever holds or pools your money.</p>
 <details><summary>How Freddie Decides</summary>
@@ -253,7 +253,7 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 <details><summary>The Rules Were Tested On Past Games</summary><p>Freddie's rules were tested on last season's games and on a small number of recent nights. Past games do not guarantee future results, and some rules rest on very little data. The rules change as we learn, and a change can make results better or worse.</p></details>
 <details><summary>Freddie Can Fail</summary><p>Freddie relies on live scores, prices from Kalshi, a computer that runs it, and an internet connection. Any of these can be late, wrong or down. If that happens, Freddie may miss a sale, make a trade it should not have made, or stop working during a game.</p></details>
 <details><summary>Kalshi Can Change Or Stop</summary><p>Kalshi sets its own rules, fees and market hours, and it can change them, limit an account or close a market. Kalshi charges a fee on each trade, and fees reduce every profit.</p></details>
-<details><summary>The Nightly Loss Stop</summary><p>In every mode, if a night's losses reach 75% of the account's value at the start of that night, Freddie makes no new trades until 6 am Central Time. Losses in basketball and football count together toward this limit. This stop limits a bad night but does not prevent one, because three quarters of the account can already be lost when it takes effect.</p></details>
+<details><summary>The Nightly Loss Stop</summary><p>In every mode, if a night's losses reach 75% of the account's value at the start of that night, Freddie makes no new trades until 6 am Central Time. This stop limits a bad night but does not prevent one, because three quarters of the account can already be lost when it takes effect.</p></details>
 <details><summary>Taxes</summary><p>Winnings may be taxable. You are responsible for your own taxes and should ask a tax professional how your winnings and losses are treated.</p></details>
 <p class="small">This page is updated whenever a change to Freddie's rules changes what a mode or setting does, and when a new sport, mode or setting is added. You must read any new section before selecting the new option.</p>
 </template>
@@ -279,7 +279,6 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 <p>Choose each setting below. A later step sends all of them to Freddie at once. Anything you don't change stays at its default.</p>
 <div class="row"><label for="s-mode">Risk Mode<span class="small">From the Choose Your Mode step.</span></label><select id="s-mode"><option value="low">Low</option><option value="medium">Medium (default)</option><option value="high">High</option></select></div>
 <div class="row"><label for="s-bb">Basketball<span class="small">NBA and NCAA men's and women's games.</span></label><select id="s-bb"><option value="on">On (default)</option><option value="off">Off</option></select></div>
-<div class="row"><label for="s-fb">Football<span class="small">NFL and NCAA games. Fewer games, so Freddie's record in football is less proven.</span></label><select id="s-fb"><option value="on">On (default)</option><option value="off">Off</option></select></div>
 <div class="row"><label for="s-largest">Largest Trade<span class="small">The most Freddie puts into any one trade, up to $2,500. A trade can never be more than the money in your account. Lower means a smaller possible loss and a smaller possible profit per trade.</span></label><input type="number" id="s-largest" min="5" max="2500" step="5" value="2500" inputmode="numeric"></div>
 <div class="row"><label for="s-bank">Bankroll<span class="small">The most Freddie can have in open positions at once. All uses all the cash in your account and grows and shrinks with it. A dollar amount keeps the rest out of play.</span></label><select id="s-bank"><option value="all">All (default)</option><option value="amt">A dollar amount</option></select></div>
 <div class="row" id="bankrow" hidden><label for="s-bankamt">Bankroll Amount<span class="small">In dollars.</span></label><input type="number" id="s-bankamt" min="5" step="5" value="500" inputmode="numeric"></div>
@@ -319,7 +318,7 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 <tr><td>"mode low", "mode medium" or "mode high"</td><td>Freddie switches to that mode starting with its next trade.</td></tr>
 <tr><td>"bankroll all" or "bankroll 500"</td><td>Sets the most Freddie can have in open positions at once. Lowering it doesn't sell open positions; Freddie waits until they are below the new amount before trading more.</td></tr>
 <tr><td>"largest 500"</td><td>Sets the most Freddie puts into any one trade.</td></tr>
-<tr><td>"basketball on/off", "football on/off"</td><td>Turns that sport on or off.</td></tr>
+<tr><td>"basketball on" or "basketball off"</td><td>Turns basketball trading on or off.</td></tr>
 <tr><td>"lifetime stop on" or "lifetime stop off"</td><td>Turns the lifetime loss stop on or off.</td></tr>
 <tr><td>"pause"</td><td>Freddie stops placing new trades and continues managing open ones.</td></tr>
 <tr><td>"start"</td><td>Freddie starts placing trades, either for the first time or after a pause.</td></tr>
@@ -401,13 +400,12 @@ const visible=s=>!(s.k&&st.have==='yes');
 function settingTexts(){const s=st.set,o=[];
  if(s.mode!=='medium')o.push('mode '+s.mode);
  if(s.bb!=='on')o.push('basketball off');
- if(s.fb!=='on')o.push('football off');
  const L=Math.max(5,Math.min(2500,Math.round(+s.largest||2500)));if(L!==2500)o.push('largest '+L);
  if(s.bank==='amt'){const B=Math.max(5,Math.round(+s.bankamt||0));o.push('bankroll '+B)}
  if(s.stop!=='on')o.push('lifetime stop off');
  return o}
 function payload(){const s=st.set,L=Math.max(5,Math.min(2500,Math.round(+s.largest||2500))),B=Math.max(1,Math.round(+s.bankamt||0));
- return 's_m'+s.mode[0]+'_b'+(s.bb==='on'?1:0)+'_f'+(s.fb==='on'?1:0)+'_x'+L+'_r'+(s.bank==='amt'?B:'all')+'_l'+(s.stop==='on'?1:0)}
+ return 's_m'+s.mode[0]+'_b'+(s.bb==='on'?1:0)+'_x'+L+'_r'+(s.bank==='amt'?B:'all')+'_l'+(s.stop==='on'?1:0)}
 function textRow(t){return '<li><code>'+t+'</code><button class="copy" data-copy="'+t+'">Copy</button></li>'}
 function nav(){let h='',last='';S.forEach((s,i)=>{if(!visible(s))return;if(s.p!==last){h+='<h3>'+s.p+'</h3>';last=s.p}
  const d=st.done.includes(s.id);h+='<button data-go="'+i+'" class="'+(i===st.i?'on ':'')+(d?'done':'')+'"><b>'+(d?'✓':'')+'</b>'+s.t+'</button>'});$('nav').innerHTML=h}
@@ -422,7 +420,7 @@ function show(focus){const s=S[st.i];
  if(s.id==='ready')document.querySelectorAll('.need').forEach(c=>{c.checked=!!(st.need||{})[c.id]});
  if(s.id==='have'&&st.have)$('have-'+st.have).checked=true;
  if(s.id==='mode'&&st.mode)$('mode-'+st.mode).checked=true;
- if(s.id==='settings'){const m=st.set;$('s-mode').value=m.mode;$('s-bb').value=m.bb;$('s-fb').value=m.fb;$('s-largest').value=m.largest;$('s-bank').value=m.bank;$('s-bankamt').value=m.bankamt;$('s-stop').value=m.stop;$('bankrow').hidden=m.bank!=='amt'}
+ if(s.id==='settings'){const m=st.set;$('s-mode').value=m.mode;$('s-bb').value=m.bb;$('s-largest').value=m.largest;$('s-bank').value=m.bank;$('s-bankamt').value=m.bankamt;$('s-stop').value=m.stop;$('bankrow').hidden=m.bank!=='amt'}
  if(s.id==='send'){if(CODE)$('sendbtn').href='https://t.me/FreddietheBetBot?start='+payload();else $('sendbtn').hidden=true}
  if(s.id==='ack')$('ack').checked=!!st.ack;
  gate();nav();
@@ -439,7 +437,7 @@ document.addEventListener('change',e=>{const t=e.target;
  if(t.name==='have')st.have=t.value;
  if(t.name==='mode'){st.mode=t.value;st.set.mode=t.value}
  if(t.id==='ack')st.ack=t.checked;
- const m={'s-mode':'mode','s-bb':'bb','s-fb':'fb','s-largest':'largest','s-bank':'bank','s-bankamt':'bankamt','s-stop':'stop'}[t.id];
+ const m={'s-mode':'mode','s-bb':'bb','s-largest':'largest','s-bank':'bank','s-bankamt':'bankamt','s-stop':'stop'}[t.id];
  if(m){st.set[m]=t.value;if(m==='mode')st.mode=t.value;if(m==='bank')$('bankrow').hidden=t.value!=='amt'}
  gate();save()});
 document.addEventListener('click',e=>{const b=e.target.closest('.copy');if(!b)return;
