@@ -276,7 +276,7 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 </template>
 
 <template id="t-settings">
-<p>Choose each setting below. This page turns your choices into the exact texts to send Freddie on the next screen. Anything you leave at its default needs no text.</p>
+<p>Choose each setting below. A later step sends all of them to Freddie at once. Anything you don't change stays at its default.</p>
 <div class="row"><label for="s-mode">Risk Mode<span class="small">From the Choose Your Mode step.</span></label><select id="s-mode"><option value="low">Low</option><option value="medium">Medium (default)</option><option value="high">High</option></select></div>
 <div class="row"><label for="s-bb">Basketball<span class="small">NBA and NCAA men's and women's games.</span></label><select id="s-bb"><option value="on">On (default)</option><option value="off">Off</option></select></div>
 <div class="row"><label for="s-fb">Football<span class="small">NFL and NCAA games. Fewer games, so Freddie's record in football is less proven.</span></label><select id="s-fb"><option value="on">On (default)</option><option value="off">Off</option></select></div>
@@ -287,14 +287,14 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 </template>
 
 <template id="t-send">
-<div class="do"><strong>Do This In Telegram</strong>Send Freddie the Bet Bot each text below, one at a time, and wait for Freddie's confirmation after each one. Capitalization doesn't matter.</div>
-<ul class="texts" id="sendlist"></ul>
-<p>Then text <strong>settings</strong> and check that Freddie's reply matches your choices.</p>
-<ul class="texts"><li><code>settings</code><button class="copy" data-copy="settings">Copy</button></li></ul>
+<div class="do"><strong>Do This On Your Phone</strong>Tap the button below. It opens your chat with Freddie the Bet Bot and sends all your choices at once, so you don't have to text each setting.</div>
+<a class="big" id="sendbtn" href="https://t.me/FreddietheBetBot" target="_blank" rel="noopener">Send My Settings To Freddie</a>
+<p>If Telegram shows a Start button, tap it. Freddie replies "Saved your settings from the setup page" with a list of your choices. Check that the list matches what you picked.</p>
+<p class="small">If nothing arrives, text <strong>settings</strong> to see what Freddie has, and text any setting that's wrong, such as "mode low".</p>
 </template>
 
 <template id="t-ack">
-<p>Texting "start" is your acknowledgment below. Read it, then check the box to continue.</p>
+<p>Sending your settings and texting "start" are your acknowledgment below. Read it, then check the box to continue.</p>
 <div class="do"><p style="margin:0">When I text "start", or make any selection, through No Time For Losers' designated communication channel, I confirm that I have read this guide as it stands at that time, including the description of each risk mode and setting and the risks that apply to every mode. I make my selections myself, every selection I send is my own, and any setting I don't choose stays at its default. I understand what each mode and setting does and the risks that come with it, and I understand that I can lose some or all of the money in my account. I understand that this guide describes each mode in general terms, that Freddie's detailed rules aren't shared, that No Time For Losers may change those rules at any time, and that this guide gave me enough information to make my selections.</p></div>
 <label class="check"><input type="checkbox" id="ack"><span>I've read the modes, the settings and the risks, and I agree to the acknowledgment above.</span></label>
 </template>
@@ -381,8 +381,8 @@ const S=[
 {id:'risks',p:'Part 3: Start Trading',t:'Risks That Apply To Every Mode'},
 {id:'deposit',p:'Part 3: Start Trading',t:'Deposit Money'},
 {id:'settings',p:'Part 3: Start Trading',t:'Pick Your Settings'},
-{id:'send',p:'Part 3: Start Trading',t:'Text Your Settings To Freddie'},
 {id:'ack',p:'Part 3: Start Trading',t:'Your Acknowledgment',gate:()=>!!st.ack},
+{id:'send',p:'Part 3: Start Trading',t:'Send Your Settings To Freddie'},
 {id:'start',p:'Part 3: Start Trading',t:'Text start',n:'Finish'},
 {id:'done',p:'Day To Day',t:'You\'re All Set',n:null}
 ];
@@ -406,6 +406,8 @@ function settingTexts(){const s=st.set,o=[];
  if(s.bank==='amt'){const B=Math.max(5,Math.round(+s.bankamt||0));o.push('bankroll '+B)}
  if(s.stop!=='on')o.push('lifetime stop off');
  return o}
+function payload(){const s=st.set,L=Math.max(5,Math.min(2500,Math.round(+s.largest||2500))),B=Math.max(1,Math.round(+s.bankamt||0));
+ return 's_m'+s.mode[0]+'_b'+(s.bb==='on'?1:0)+'_f'+(s.fb==='on'?1:0)+'_x'+L+'_r'+(s.bank==='amt'?B:'all')+'_l'+(s.stop==='on'?1:0)}
 function textRow(t){return '<li><code>'+t+'</code><button class="copy" data-copy="'+t+'">Copy</button></li>'}
 function nav(){let h='',last='';S.forEach((s,i)=>{if(!visible(s))return;if(s.p!==last){h+='<h3>'+s.p+'</h3>';last=s.p}
  const d=st.done.includes(s.id);h+='<button data-go="'+i+'" class="'+(i===st.i?'on ':'')+(d?'done':'')+'"><b>'+(d?'✓':'')+'</b>'+s.t+'</button>'});$('nav').innerHTML=h}
@@ -421,7 +423,7 @@ function show(focus){const s=S[st.i];
  if(s.id==='have'&&st.have)$('have-'+st.have).checked=true;
  if(s.id==='mode'&&st.mode)$('mode-'+st.mode).checked=true;
  if(s.id==='settings'){const m=st.set;$('s-mode').value=m.mode;$('s-bb').value=m.bb;$('s-fb').value=m.fb;$('s-largest').value=m.largest;$('s-bank').value=m.bank;$('s-bankamt').value=m.bankamt;$('s-stop').value=m.stop;$('bankrow').hidden=m.bank!=='amt'}
- if(s.id==='send'){const t=settingTexts();$('sendlist').innerHTML=t.length?t.map(textRow).join(''):'<li>You kept every default, so there are no settings to text. Go on to the settings check below.</li>'}
+ if(s.id==='send'){if(CODE)$('sendbtn').href='https://t.me/FreddietheBetBot?start='+payload();else $('sendbtn').hidden=true}
  if(s.id==='ack')$('ack').checked=!!st.ack;
  gate();nav();
  if(history.replaceState)try{history.replaceState(null,'',location.pathname+location.search+'#'+s.id)}catch(e){}
