@@ -222,7 +222,7 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 </template>
 
 <template id="t-mode">
-<p>Each mode is a fixed set of rules that decides how boldly Freddie trades. Medium is the default. You can change modes at any time by texting Freddie, and a change applies to new trades only.</p>
+<p>Each mode is a fixed set of rules that decides how boldly Freddie trades. Medium is the default and is already selected. You can read about each mode in detail in the sections below the choices. You can change modes at any time by texting Freddie, and a change applies to new trades only.</p>
 <div class="modes">
 <label class="mode"><input type="radio" name="mode" value="low" id="mode-low"><h3>Low</h3><p><strong>How it trades:</strong> The fewest trades, placed late in games on the strongest favorites. Sells a large part of a position quickly when a game turns.</p><p><strong>Biggest risk:</strong> Slower growth. A late upset can still cost a large part of the account.</p></label>
 <label class="mode"><input type="radio" name="mode" value="medium" id="mode-medium"><h3>Medium (Default)</h3><p><strong>How it trades:</strong> More trades than Low, starting earlier in games, on a wider range of favorites.</p><p><strong>Biggest risk:</strong> Earlier trades give a game more time to turn. One upset can cost a large part of the account.</p></label>
@@ -391,7 +391,7 @@ const NAME=(Q.get('n')||'').slice(0,60);
 const BOT=CODE?'https://t.me/FreddietheBetBot?start='+CODE:'';
 document.getElementById('who').textContent=NAME?'Prepared For '+NAME:'';
 const KEY='freddie-setup-'+(CODE||'none');
-let st={i:0,done:[],mode:'',have:'',ack:false,set:{mode:'medium',bb:'on',fb:'on',largest:2500,bank:'all',bankamt:500,stop:'on'}};
+let st={i:0,done:[],mode:'medium',have:'',ack:false,set:{mode:'medium',bb:'on',fb:'on',largest:2500,bank:'all',bankamt:500,stop:'on'}};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st=Object.assign(st,s,{set:Object.assign(st.set,s.set||{})})}catch(e){}
 const $=i=>document.getElementById(i);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
