@@ -74,7 +74,7 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 <main>
 <div><button class="menu" id="menu" aria-expanded="false">All Steps</button><nav id="nav"></nav></div>
 <section class="card" aria-live="polite"><div class="part" id="part"></div><h2 id="title" tabindex="-1"></h2><div id="body"></div>
-<div class="btns"><button class="back" id="back">Back</button><button class="next" id="next">I Did It, Next</button></div></section>
+<div class="btns"><button class="back" id="back">Back</button><button class="next" id="next">Next</button></div></section>
 </main>
 
 <template id="t-welcome">
@@ -360,29 +360,29 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 <script>
 {
 const S=[
-{id:'welcome',p:'Getting Started',t:'Welcome To Freddie',n:'Let\'s Start'},
-{id:'have',p:'Part 1: Create Your Kalshi Account',t:'Do You Already Have A Kalshi Account?',n:'Next',gate:()=>!!st.have},
+{id:'welcome',p:'Getting Started',t:'Welcome To Freddie'},
+{id:'have',p:'Part 1: Create Your Kalshi Account',t:'Do You Already Have A Kalshi Account?',gate:()=>!!st.have},
 {id:'ready',p:'Part 1: Create Your Kalshi Account',t:'Have These Ready',k:1,gate:()=>[...document.querySelectorAll('.need')].every(c=>c.checked)},
 {id:'signup',p:'Part 1: Create Your Kalshi Account',t:'Open Your Kalshi Sign-Up Link',k:1},
 {id:'details',p:'Part 1: Create Your Kalshi Account',t:'Enter Your Details And Codes',k:1},
 {id:'verify',p:'Part 1: Create Your Kalshi Account',t:'Verify Your Identity',k:1},
-{id:'approve',p:'Part 1: Create Your Kalshi Account',t:'Wait For Approval',n:'I\'m Approved, Next',k:1},
-{id:'telegram',p:'Part 2: Connect Freddie',t:'Get Telegram And Say Hi To Freddie',n:'Freddie Replied, Next'},
-{id:'computer',p:'Part 2: Connect Freddie',t:'Move To Your Computer',n:'I\'m On My Computer, Next'},
+{id:'approve',p:'Part 1: Create Your Kalshi Account',t:'Wait For Approval',k:1},
+{id:'telegram',p:'Part 2: Connect Freddie',t:'Get Telegram And Say Hi To Freddie'},
+{id:'computer',p:'Part 2: Connect Freddie',t:'Move To Your Computer'},
 {id:'login',p:'Part 2: Connect Freddie',t:'Log In To Kalshi'},
 {id:'create',p:'Part 2: Connect Freddie',t:'Create An API Key Named Bot Setup'},
-{id:'shown',p:'Part 2: Connect Freddie',t:'Leave Your Key On Screen',n:'Got It, Next'},
+{id:'shown',p:'Part 2: Connect Freddie',t:'Leave Your Key On Screen'},
 {id:'paste',p:'Part 2: Connect Freddie',t:'Text setup And Paste Your Key'},
-{id:'allset',p:'Part 2: Connect Freddie',t:'Wait For All Set',n:'Freddie Said All Set, Next'},
+{id:'allset',p:'Part 2: Connect Freddie',t:'Wait For All Set'},
 {id:'keys',p:'Part 2: Connect Freddie',t:'Check Your API Keys'},
-{id:'how',p:'Part 3: Start Trading',t:'How Freddie Works',n:'I Read It, Next'},
-{id:'mode',p:'Part 3: Start Trading',t:'Choose Your Mode',n:'Next',gate:()=>!!st.mode},
-{id:'risks',p:'Part 3: Start Trading',t:'Risks That Apply To Every Mode',n:'I Read Them, Next'},
+{id:'how',p:'Part 3: Start Trading',t:'How Freddie Works'},
+{id:'mode',p:'Part 3: Start Trading',t:'Choose Your Mode',gate:()=>!!st.mode},
+{id:'risks',p:'Part 3: Start Trading',t:'Risks That Apply To Every Mode'},
 {id:'deposit',p:'Part 3: Start Trading',t:'Deposit Money'},
-{id:'settings',p:'Part 3: Start Trading',t:'Pick Your Settings',n:'Next'},
+{id:'settings',p:'Part 3: Start Trading',t:'Pick Your Settings'},
 {id:'send',p:'Part 3: Start Trading',t:'Text Your Settings To Freddie'},
-{id:'ack',p:'Part 3: Start Trading',t:'Your Acknowledgment',n:'Next',gate:()=>!!st.ack},
-{id:'start',p:'Part 3: Start Trading',t:'Text start',n:'Freddie Is On, Finish'},
+{id:'ack',p:'Part 3: Start Trading',t:'Your Acknowledgment',gate:()=>!!st.ack},
+{id:'start',p:'Part 3: Start Trading',t:'Text start',n:'Finish'},
 {id:'done',p:'Day To Day',t:'You\'re All Set',n:null}
 ];
 const Q=new URLSearchParams(location.search);
@@ -412,7 +412,7 @@ function gate(){const s=S[st.i];$('next').disabled=!!(s.gate&&!s.gate())}
 function show(focus){const s=S[st.i];
  $('part').textContent=s.p;$('title').textContent=s.t;
  $('body').innerHTML=$('t-'+s.id).innerHTML;
- $('next').textContent=s.n===undefined?'I Did It, Next':(s.n||'');$('next').hidden=s.n===null;
+ $('next').textContent=s.n===undefined?'Next':(s.n||'');$('next').hidden=s.n===null;
  $('back').style.visibility=st.i?'visible':'hidden';
  const vis=S.filter(visible),pos=vis.indexOf(s);$('bar').style.width=Math.round(pos/(vis.length-1)*100)+'%';
  document.querySelectorAll('[data-link=bot]').forEach(a=>{if(BOT)a.href=BOT;else a.hidden=true});document.querySelectorAll('[data-nobot]').forEach(e=>e.hidden=!!BOT);
