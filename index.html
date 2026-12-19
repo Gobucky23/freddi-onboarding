@@ -281,6 +281,24 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 
 <template id="t-settings">
 <p>Choose each setting below. A later step sends all of them to Freddie at once. Anything you don't change stays at its default.</p>
+<details><summary>How Max Bet And Bankroll Work Together</summary>
+<p>Each trade Freddie makes is the smallest of these amounts:</p>
+<table><thead><tr><th>Limit</th><th>What It Means</th></tr></thead><tbody>
+<tr><td>Your mode</td><td>Low and Medium put up to about a third of the account into one trade. High can put the whole account into one trade.</td></tr>
+<tr><td>Max Bet</td><td>The most any one trade can be, up to $2,500.</td></tr>
+<tr><td>Bankroll</td><td>The most Freddie can have in open trades at once. All means all the cash in your account.</td></tr>
+<tr><td>Your cash</td><td>A trade can never be more than the cash in your account.</td></tr>
+<tr><td>The market</td><td>Freddie only buys what other people are selling at a fair price.</td></tr>
+</tbody></table>
+<p>Max Bet limits each trade, and Bankroll limits all open trades together. When Max Bet is lower than what your mode would put in, Freddie spreads your money across more trades instead of one big one.</p>
+<p>For example, take a $1,000 account in High mode:</p>
+<table><thead><tr><th>Settings</th><th>What Freddie Does</th></tr></thead><tbody>
+<tr><td>Max Bet $2,500, Bankroll All</td><td>One trade can use the whole $1,000.</td></tr>
+<tr><td>Max Bet $250, Bankroll All</td><td>Each trade is at most $250, so Freddie can have up to four trades open at once.</td></tr>
+<tr><td>Max Bet $250, Bankroll $500</td><td>Each trade is at most $250, and no more than $500 is in open trades at once. The other $500 stays out of play.</td></tr>
+</tbody></table>
+<p>Once your account grows past $2,500, even High mode can't put more than $2,500 into one trade, so its money is spread across several trades.</p>
+</details>
 <div class="row"><label for="s-mode">Risk Mode<span class="small">From the Choose Your Mode step.</span></label><select id="s-mode"><option value="low">Low</option><option value="medium">Medium (default)</option><option value="high">High</option></select></div>
 <div class="row"><label for="s-bb">Basketball<span class="small">NBA and NCAA men's and women's games.</span></label><select id="s-bb"><option value="on">On (default)</option><option value="off">Off</option></select></div>
 <div class="row"><label for="s-largest">Max Bet<span class="small">The most Freddie puts into any one trade, up to $2,500. A trade can never be more than the money in your account. Lower means a smaller possible loss and a smaller possible profit per trade.</span></label><input type="number" id="s-largest" min="5" max="2500" step="5" value="2500" inputmode="numeric"></div>
