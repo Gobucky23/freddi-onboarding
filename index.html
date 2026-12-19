@@ -420,7 +420,7 @@ function show(focus){const s=S[st.i];
  if(s.id==='have'&&st.have)$('have-'+st.have).checked=true;
  if(s.id==='mode'&&st.mode)$('mode-'+st.mode).checked=true;
  if(s.id==='settings'){const m=st.set;$('s-mode').value=m.mode;$('s-bb').value=m.bb;$('s-largest').value=m.largest;$('s-bank').value=m.bank;$('s-bankamt').value=m.bankamt;$('s-stop').value=m.stop;$('bankrow').hidden=m.bank!=='amt'}
- if(s.id==='send'){if(CODE)$('sendbtn').href='https://t.me/FreddietheBetBot?start='+payload();else $('sendbtn').hidden=true}
+ if(s.id==='send'){$('sendbtn').href='https://t.me/FreddietheBetBot?start='+payload()}
  if(s.id==='ack')$('ack').checked=!!st.ack;
  gate();nav();
  if(history.replaceState)try{history.replaceState(null,'',location.pathname+location.search+'#'+s.id)}catch(e){}
