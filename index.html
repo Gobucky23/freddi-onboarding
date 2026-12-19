@@ -299,6 +299,7 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 </tbody></table>
 <p>Once your account grows past $2,500, even High mode can't put more than $2,500 into one trade, so its money is spread across several trades.</p>
 </details>
+<div class="warn" id="highwarn" hidden><strong>High mode works best with large trades.</strong> High is built to put large amounts into each trade. With a low Max Bet or Bankroll, it trades like Medium but still sells the largest part of a position when a game turns, which locks in more small losses. If you want smaller trades, choose Medium instead.</div>
 <div class="row"><label for="s-mode">Risk Mode<span class="small">From the Choose Your Mode step.</span></label><select id="s-mode"><option value="low">Low</option><option value="medium">Medium (default)</option><option value="high">High</option></select></div>
 <div class="row"><label for="s-bb">Basketball<span class="small">NBA and NCAA men's and women's games.</span></label><select id="s-bb"><option value="on">On (default)</option><option value="off">Off</option></select></div>
 <div class="row"><label for="s-largest">Max Bet<span class="small">The most Freddie puts into any one trade, up to $2,500. A trade can never be more than the money in your account. Lower means a smaller possible loss and a smaller possible profit per trade.</span></label><input type="number" id="s-largest" min="5" max="2500" step="5" value="2500" inputmode="numeric"></div>
@@ -438,6 +439,7 @@ function settingTexts(){const s=st.set,o=[];
  return o}
 function payload(){const s=st.set,L=Math.max(5,Math.min(2500,Math.round(+s.largest||2500))),B=Math.max(1,Math.round(+s.bankamt||0));
  return 's_m'+s.mode[0]+'_b'+(s.bb==='on'?1:0)+'_x'+L+'_r'+(s.bank==='amt'?B:'all')+'_l'+(s.stop==='on'?1:0)}
+function highWarn(){const w=$('highwarn');if(!w)return;const x=st.set;w.hidden=!(x.mode==='high'&&((+x.largest||2500)<2500||x.bank==='amt'))}
 function textRow(t){return '<li><code>'+t+'</code><button class="copy" data-copy="'+t+'">Copy</button></li>'}
 function nav(){let h='',last='';S.forEach((s,i)=>{if(!visible(s))return;if(s.p!==last){h+='<h3>'+s.p+'</h3>';last=s.p}
  const d=st.done.includes(s.id);h+='<button data-go="'+i+'" class="'+(i===st.i?'on ':'')+(d?'done':'')+'"><b>'+(d?'✓':'')+'</b>'+s.t+'</button>'});$('nav').innerHTML=h}
@@ -452,6 +454,7 @@ function show(focus){const s=S[st.i];
  if(s.id==='ready')document.querySelectorAll('.need').forEach(c=>{c.checked=!!(st.need||{})[c.id]});
  if(s.id==='have'&&st.have)$('have-'+st.have).checked=true;
  if(s.id==='mode'&&st.mode)$('mode-'+st.mode).checked=true;
+ if(s.id==='settings')highWarn();
  if(s.id==='settings'){const m=st.set;$('s-mode').value=m.mode;$('s-bb').value=m.bb;$('s-largest').value=m.largest;$('s-bank').value=m.bank;$('s-bankamt').value=m.bankamt;$('s-stop').value=m.stop;$('bankrow').hidden=m.bank!=='amt'}
  if(s.id==='send'){$('sendbtn').href='https://t.me/FreddietheBetBot?start='+payload()}
  if(s.id==='ack')$('ack').checked=!!st.ack;
@@ -473,7 +476,7 @@ document.addEventListener('change',e=>{const t=e.target;
  if(t.classList.contains('agree')){st.agree=st.agree||{};st.agree[t.id]=t.checked}
  const m={'s-mode':'mode','s-bb':'bb','s-largest':'largest','s-bank':'bank','s-bankamt':'bankamt','s-stop':'stop'}[t.id];
  if(m){st.set[m]=t.value;if(m==='mode')st.mode=t.value;if(m==='bank')$('bankrow').hidden=t.value!=='amt'}
- gate();save()});
+ highWarn();gate();save()});
 document.addEventListener('click',e=>{const b=e.target.closest('.copy');if(!b)return;
  const txt=b.dataset.copy;const ok=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)};
  try{navigator.clipboard.writeText(txt).then(ok,()=>{b.textContent='Type it'})}catch(err){b.textContent='Type it'}});
