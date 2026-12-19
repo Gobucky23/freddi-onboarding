@@ -291,6 +291,41 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 <p class="small">If nothing arrives, text <strong>settings</strong> to see what Freddie has, and text any setting that's wrong, such as "mode low".</p>
 </template>
 
+<template id="t-terms">
+<p>Tap each section to open it, read it, and check the box at the bottom. You can't continue until both boxes are checked.</p>
+<details><summary>How The Fee Works</summary>
+<p>No Time For Losers charges a fee of 10% of Freddie's profit, counting only Freddie's own trades. You are billed only when you withdraw money to your bank. The fee is 10% of the withdrawal, up to the amount of Freddie's profit that hasn't been billed yet. If you never withdraw, you never owe a fee. The one exception is quitting (texting "quit", deleting Freddie's key on Kalshi, or ending the agreement in writing), which bills all unbilled profit at that time.</p>
+<p>Each bill is sent as an emailed invoice, along with a text that shows the calculation. Payment is due within 7 days by bank transfer, which is free. If an invoice is more than 7 days overdue, Freddie stops placing new trades until it is paid but continues managing open positions. If Freddie loses money after you've paid a fee, that fee isn't refunded. You won't be billed again until Freddie's profit is back above the amount you've already paid on.</p>
+<table><thead><tr><th>Example</th><th>Amount</th></tr></thead><tbody>
+<tr><td>Freddie's profit so far</td><td>$400</td></tr>
+<tr><td>You withdraw</td><td>$300</td></tr>
+<tr><td>Fee (10% of $300)</td><td>$30</td></tr>
+<tr><td>Freddie profit still unbilled</td><td>$100</td></tr>
+<tr><td>Billed later, on a withdrawal or when you quit</td><td>$10</td></tr>
+</tbody></table><label class="check"><input type="checkbox" class="agree" id="agree-fee"><span>I agree to the fee.</span></label>
+</details>
+<details><summary>No Manual Trades</summary>
+<p>Kalshi currently offers subaccounts only through its API, so the Kalshi app can't show a Freddie account separately from an account for your own trades. Freddie therefore trades in your main account. A manual trade there could lose profit Freddie earned and leave you owing a fee larger than your balance. For that reason, manual trades are not allowed: don't place your own trades in the account, and don't sell or change Freddie's positions. Freddie detects any trade it didn't make within about a minute.</p>
+<table><thead><tr><th>If You</th><th>What Happens</th></tr></thead><tbody>
+<tr><td>Place any manual trade</td><td>Freddie texts you a warning.</td></tr>
+<tr><td>Sell or change a Freddie position</td><td>Freddie texts you a warning, and the fee is calculated from what Freddie would have done.</td></tr>
+<tr><td>Continue after a warning</td><td>The Company may end your agreement and bill all of Freddie's unbilled profit.</td></tr>
+</tbody></table>
+<p>If you sell or change a Freddie position, Freddie continues to track it on paper under its normal rules and counts that result toward its profit. This can leave you owing a fee on profit that is no longer in your account, possibly more than your entire balance. Your own manual trades never change the fee, but they use cash Freddie would otherwise have traded.</p>
+<p>For example, suppose you sell Freddie's Duke position when Duke falls behind and lose $40. Freddie would have held the position, Duke won, and Freddie records $10 of profit.</p>
+<table><thead><tr><th>Duke Position</th><th>Left It Alone</th><th>Sold It Yourself</th></tr></thead><tbody>
+<tr><td>Result</td><td>+$10</td><td>-$40</td></tr>
+<tr><td>Fee owed</td><td>$1</td><td>$1</td></tr>
+<tr><td>You end up</td><td>+$9</td><td>-$41</td></tr>
+</tbody></table>
+<p>We hope to lift this ban once Kalshi lets you view and manage subaccounts in its app. At that point, Freddie will trade from its own subaccount, and you'll be able to make your own trades in your main account. Kalshi hasn't given a date for this.</p>
+<p><strong>Don't make manual changes. Let Freddie trade. You're not smarter than Freddie. YOU WILL LOSE WHAT YOU TRADE MANUALLY, NO MATTER HOW CERTAIN THE TRADE LOOKS. Maybe not this time, but eventually.</strong></p>
+<p class="sig">Sincerely,<br>The guy who lost $800 on a BYU women's basketball game because I thought I was smarter than Freddie.</p>
+<p>If you want to trade on your own, use a different app and keep that account separate. Ask Sydney Sweeney if you need app suggestions.</p>
+<label class="check"><input type="checkbox" class="agree" id="agree-manual"><span>I agree not to make manual trades in my Kalshi account.</span></label>
+</details>
+</template>
+
 <template id="t-ack">
 <p>Sending your settings and texting "start" are your acknowledgment below. Read it, then check the box to continue.</p>
 <div class="do"><p style="margin:0">When I text "start", or make any selection, through No Time For Losers' designated communication channel, I confirm that I have read this guide as it stands at that time, including the description of each risk mode and setting and the risks that apply to every mode. I make my selections myself, every selection I send is my own, and any setting I don't choose stays at its default. I understand what each mode and setting does and the risks that come with it, and I understand that I can lose some or all of the money in my account. I understand that this guide describes each mode in general terms, that Freddie's detailed rules aren't shared, that No Time For Losers may change those rules at any time, and that this guide gave me enough information to make my selections.</p></div>
@@ -326,35 +361,8 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 <tr><td>"quit"</td><td>Freddie stops trading in your account permanently and bills any profit that hasn't been billed yet.</td></tr>
 </tbody></table></details>
 <details><summary>Withdrawing Money</summary><p>Withdraw in the Kalshi app as you normally would. Withdrawals to your bank or debit card carry no Kalshi fee. Money in an open position can't be withdrawn until the game ends or the position is sold. If you deposit more later, Freddie starts using the new cash automatically.</p></details>
-<details><summary>How The Fee Works</summary>
-<p>No Time For Losers charges a fee of 10% of Freddie's profit, counting only Freddie's own trades. You are billed only when you withdraw money to your bank. The fee is 10% of the withdrawal, up to the amount of Freddie's profit that hasn't been billed yet. If you never withdraw, you never owe a fee. The one exception is quitting (texting "quit", deleting Freddie's key on Kalshi, or ending the agreement in writing), which bills all unbilled profit at that time.</p>
-<p>Each bill is sent as an emailed invoice, along with a text that shows the calculation. Payment is due within 7 days by bank transfer, which is free. If an invoice is more than 7 days overdue, Freddie stops placing new trades until it is paid but continues managing open positions. If Freddie loses money after you've paid a fee, that fee isn't refunded. You won't be billed again until Freddie's profit is back above the amount you've already paid on.</p>
-<table><thead><tr><th>Example</th><th>Amount</th></tr></thead><tbody>
-<tr><td>Freddie's profit so far</td><td>$400</td></tr>
-<tr><td>You withdraw</td><td>$300</td></tr>
-<tr><td>Fee (10% of $300)</td><td>$30</td></tr>
-<tr><td>Freddie profit still unbilled</td><td>$100</td></tr>
-<tr><td>Billed later, on a withdrawal or when you quit</td><td>$10</td></tr>
-</tbody></table></details>
-<details><summary>No Manual Trades</summary>
-<p>Kalshi currently offers subaccounts only through its API, so the Kalshi app can't show a Freddie account separately from an account for your own trades. Freddie therefore trades in your main account. A manual trade there could lose profit Freddie earned and leave you owing a fee larger than your balance. For that reason, manual trades are not allowed: don't place your own trades in the account, and don't sell or change Freddie's positions. Freddie detects any trade it didn't make within about a minute.</p>
-<table><thead><tr><th>If You</th><th>What Happens</th></tr></thead><tbody>
-<tr><td>Place any manual trade</td><td>Freddie texts you a warning.</td></tr>
-<tr><td>Sell or change a Freddie position</td><td>Freddie texts you a warning, and the fee is calculated from what Freddie would have done.</td></tr>
-<tr><td>Continue after a warning</td><td>The Company may end your agreement and bill all of Freddie's unbilled profit.</td></tr>
-</tbody></table>
-<p>If you sell or change a Freddie position, Freddie continues to track it on paper under its normal rules and counts that result toward its profit. This can leave you owing a fee on profit that is no longer in your account, possibly more than your entire balance. Your own manual trades never change the fee, but they use cash Freddie would otherwise have traded.</p>
-<p>For example, suppose you sell Freddie's Duke position when Duke falls behind and lose $40. Freddie would have held the position, Duke won, and Freddie records $10 of profit.</p>
-<table><thead><tr><th>Duke Position</th><th>Left It Alone</th><th>Sold It Yourself</th></tr></thead><tbody>
-<tr><td>Result</td><td>+$10</td><td>-$40</td></tr>
-<tr><td>Fee owed</td><td>$1</td><td>$1</td></tr>
-<tr><td>You end up</td><td>+$9</td><td>-$41</td></tr>
-</tbody></table>
-<p>We hope to lift this ban once Kalshi lets you view and manage subaccounts in its app. At that point, Freddie will trade from its own subaccount, and you'll be able to make your own trades in your main account. Kalshi hasn't given a date for this.</p>
-<p><strong>Don't make manual changes. Let Freddie trade. You're not smarter than Freddie. YOU WILL LOSE WHAT YOU TRADE MANUALLY, NO MATTER HOW CERTAIN THE TRADE LOOKS. Maybe not this time, but eventually.</strong></p>
-<p class="sig">Sincerely,<br>The guy who lost $800 on a BYU women's basketball game because I thought I was smarter than Freddie.</p>
-<p>If you want to trade on your own, use a different app and keep that account separate. Ask Sydney Sweeney if you need app suggestions.</p>
-</details>
+
+
 </template>
 
 <script>
@@ -380,6 +388,7 @@ const S=[
 {id:'risks',p:'Part 3: Start Trading',t:'Risks That Apply To Every Mode'},
 {id:'deposit',p:'Part 3: Start Trading',t:'Deposit Money'},
 {id:'settings',p:'Part 3: Start Trading',t:'Pick Your Settings'},
+{id:'terms',p:'Part 3: Start Trading',t:'The Fee And No Manual Trades',gate:()=>!!(st.agree&&st.agree['agree-fee']&&st.agree['agree-manual'])},
 {id:'ack',p:'Part 3: Start Trading',t:'Your Acknowledgment',gate:()=>!!st.ack},
 {id:'send',p:'Part 3: Start Trading',t:'Send Your Settings To Freddie'},
 {id:'start',p:'Part 3: Start Trading',t:'Text start',n:'Finish'},
@@ -423,6 +432,7 @@ function show(focus){const s=S[st.i];
  if(s.id==='settings'){const m=st.set;$('s-mode').value=m.mode;$('s-bb').value=m.bb;$('s-largest').value=m.largest;$('s-bank').value=m.bank;$('s-bankamt').value=m.bankamt;$('s-stop').value=m.stop;$('bankrow').hidden=m.bank!=='amt'}
  if(s.id==='send'){$('sendbtn').href='https://t.me/FreddietheBetBot?start='+payload()}
  if(s.id==='ack')$('ack').checked=!!st.ack;
+ if(s.id==='terms')document.querySelectorAll('.agree').forEach(c=>{c.checked=!!(st.agree||{})[c.id]});
  gate();nav();
  if(history.replaceState)try{history.replaceState(null,'',location.pathname+location.search+'#'+s.id)}catch(e){}
  if(focus){$('title').focus({preventScroll:true});window.scrollTo(0,0)}
@@ -437,6 +447,7 @@ document.addEventListener('change',e=>{const t=e.target;
  if(t.name==='have')st.have=t.value;
  if(t.name==='mode'){st.mode=t.value;st.set.mode=t.value}
  if(t.id==='ack')st.ack=t.checked;
+ if(t.classList.contains('agree')){st.agree=st.agree||{};st.agree[t.id]=t.checked}
  const m={'s-mode':'mode','s-bb':'bb','s-largest':'largest','s-bank':'bank','s-bankamt':'bankamt','s-stop':'stop'}[t.id];
  if(m){st.set[m]=t.value;if(m==='mode')st.mode=t.value;if(m==='bank')$('bankrow').hidden=t.value!=='amt'}
  gate();save()});
