@@ -291,20 +291,20 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 <tr><td>The market</td><td>Freddie only buys what other people are selling at a fair price.</td></tr>
 </tbody></table>
 <p>Max Bet limits each trade, and Bankroll limits all open trades together. When Max Bet is lower than what your mode would put in, Freddie spreads your money across more trades instead of one big one.</p>
-<p>For example, take a $1,000 account in High mode:</p>
+<p>For example, take a $3,000 account in Medium mode, which can put up to about $1,000 into one trade:</p>
 <table><thead><tr><th>Settings</th><th>What Freddie Does</th></tr></thead><tbody>
-<tr><td>Max Bet $2,500, Bankroll All</td><td>One trade can use the whole $1,000.</td></tr>
-<tr><td>Max Bet $250, Bankroll All</td><td>Each trade is at most $250, so Freddie can have up to four trades open at once.</td></tr>
-<tr><td>Max Bet $250, Bankroll $500</td><td>Each trade is at most $250, and no more than $500 is in open trades at once. The other $500 stays out of play.</td></tr>
+<tr><td>Max Bet $2,500, Bankroll All</td><td>Each trade can be up to about $1,000, with up to three open at once.</td></tr>
+<tr><td>Max Bet $250, Bankroll All</td><td>Each trade is at most $250, so Freddie spreads the money across more trades.</td></tr>
+<tr><td>Max Bet $250, Bankroll $500</td><td>Each trade is at most $250, and no more than $500 is in open trades at once. The other $2,500 stays out of play.</td></tr>
 </tbody></table>
-<p>Once your account grows past $2,500, even High mode can't put more than $2,500 into one trade, so its money is spread across several trades.</p>
+<p>High mode always uses Max Bet $2,500 and Bankroll All. Once a High account grows past $2,500, its money is spread across several trades.</p>
 </details>
-<div class="warn" id="highwarn" hidden><strong>High mode works best with large trades.</strong> High is built to put large amounts into each trade. With a low Max Bet or Bankroll, it trades like Medium but still sells the largest part of a position when a game turns, which locks in more small losses. If you want smaller trades, choose Medium instead.</div>
+<div class="warn" id="highwarn" hidden><strong>High mode always uses Max Bet $2,500 and Bankroll All.</strong> High is built around large trades, so those two settings are locked while High is selected. If you want smaller trades, choose Low or Medium.</div>
 <div class="row"><label for="s-mode">Risk Mode<span class="small">From the Choose Your Mode step.</span></label><select id="s-mode"><option value="low">Low</option><option value="medium">Medium (default)</option><option value="high">High</option></select></div>
 <div class="row"><label for="s-bb">Basketball<span class="small">NBA and NCAA men's and women's games.</span></label><select id="s-bb"><option value="on">On (default)</option><option value="off">Off</option></select></div>
-<div class="row"><label for="s-largest">Max Bet<span class="small">The most Freddie puts into any one trade, up to $2,500. A trade can never be more than the money in your account. Lower means a smaller possible loss and a smaller possible profit per trade.</span></label><input type="number" id="s-largest" min="5" max="2500" step="5" value="2500" inputmode="numeric"></div>
+<div class="row"><label for="s-largest">Max Bet<span class="small">The most Freddie puts into any one trade, from $50 up to $2,500. A trade can never be more than the money in your account. Lower means a smaller possible loss and a smaller possible profit per trade.</span></label><input type="number" id="s-largest" min="50" max="2500" step="5" value="2500" inputmode="numeric"></div>
 <div class="row"><label for="s-bank">Bankroll<span class="small">The most Freddie can have in open positions at once. All uses all the cash in your account and grows and shrinks with it. A dollar amount keeps the rest out of play.</span></label><select id="s-bank"><option value="all">All (default)</option><option value="amt">A dollar amount</option></select></div>
-<div class="row" id="bankrow" hidden><label for="s-bankamt">Bankroll Amount<span class="small">In dollars.</span></label><input type="number" id="s-bankamt" min="5" step="5" value="500" inputmode="numeric"></div>
+<div class="row" id="bankrow" hidden><label for="s-bankamt">Bankroll Amount<span class="small">In dollars, at least $50.</span></label><input type="number" id="s-bankamt" min="50" step="5" value="500" inputmode="numeric"></div>
 <div class="row"><label for="s-stop">Lifetime Loss Stop<span class="small">Stops new trades once the account falls to half of its starting balance, until you ask to turn trading back on. With it off, the account could fall to zero.</span></label><select id="s-stop"><option value="on">On, at 50% (default)</option><option value="off">Off</option></select></div>
 </template>
 
@@ -433,13 +433,15 @@ const visible=s=>!(s.k&&st.have==='yes');
 function settingTexts(){const s=st.set,o=[];
  if(s.mode!=='medium')o.push('mode '+s.mode);
  if(s.bb!=='on')o.push('basketball off');
- const L=Math.max(5,Math.min(2500,Math.round(+s.largest||2500)));if(L!==2500)o.push('max bet '+L);
+ const L=Math.max(50,Math.min(2500,Math.round(+s.largest||2500)));if(L!==2500)o.push('max bet '+L);
  if(s.bank==='amt'){const B=Math.max(5,Math.round(+s.bankamt||0));o.push('bankroll '+B)}
  if(s.stop!=='on')o.push('lifetime stop off');
  return o}
-function payload(){const s=st.set,L=Math.max(5,Math.min(2500,Math.round(+s.largest||2500))),B=Math.max(1,Math.round(+s.bankamt||0));
+function payload(){const s=st.set,L=Math.max(50,Math.min(2500,Math.round(+s.largest||2500))),B=Math.max(50,Math.round(+s.bankamt||0));
  return 's_m'+s.mode[0]+'_b'+(s.bb==='on'?1:0)+'_x'+L+'_r'+(s.bank==='amt'?B:'all')+'_l'+(s.stop==='on'?1:0)}
-function highWarn(){const w=$('highwarn');if(!w)return;const x=st.set;w.hidden=!(x.mode==='high'&&((+x.largest||2500)<2500||x.bank==='amt'))}
+function highWarn(){const w=$('highwarn');if(!w)return;const x=st.set,h=x.mode==='high';
+ if(h){x.largest=2500;x.bank='all';$('s-largest').value=2500;$('s-bank').value='all';$('bankrow').hidden=true}
+ $('s-largest').disabled=h;$('s-bank').disabled=h;w.hidden=!h}
 function textRow(t){return '<li><code>'+t+'</code><button class="copy" data-copy="'+t+'">Copy</button></li>'}
 function nav(){let h='',last='';S.forEach((s,i)=>{if(!visible(s))return;if(s.p!==last){h+='<h3>'+s.p+'</h3>';last=s.p}
  const d=st.done.includes(s.id);h+='<button data-go="'+i+'" class="'+(i===st.i?'on ':'')+(d?'done':'')+'"><b>'+(d?'✓':'')+'</b>'+s.t+'</button>'});$('nav').innerHTML=h}
@@ -476,6 +478,7 @@ document.addEventListener('change',e=>{const t=e.target;
  if(t.classList.contains('agree')){st.agree=st.agree||{};st.agree[t.id]=t.checked}
  const m={'s-mode':'mode','s-bb':'bb','s-largest':'largest','s-bank':'bank','s-bankamt':'bankamt','s-stop':'stop'}[t.id];
  if(m){st.set[m]=t.value;if(m==='mode')st.mode=t.value;if(m==='bank')$('bankrow').hidden=t.value!=='amt'}
+ if(t.id==='s-largest'||t.id==='s-bankamt'){const v=Math.round(+t.value||0),lo=50,hi=t.id==='s-largest'?2500:1e9;const c=Math.max(lo,Math.min(hi,v||lo));t.value=c;st.set[m]=c}
  highWarn();gate();save()});
 document.addEventListener('click',e=>{const b=e.target.closest('.copy');if(!b)return;
  const txt=b.dataset.copy;const ok=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)};
