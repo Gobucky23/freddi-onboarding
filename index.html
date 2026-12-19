@@ -278,7 +278,7 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 <p>Choose each setting below. A later step sends all of them to Freddie at once. Anything you don't change stays at its default.</p>
 <div class="row"><label for="s-mode">Risk Mode<span class="small">From the Choose Your Mode step.</span></label><select id="s-mode"><option value="low">Low</option><option value="medium">Medium (default)</option><option value="high">High</option></select></div>
 <div class="row"><label for="s-bb">Basketball<span class="small">NBA and NCAA men's and women's games.</span></label><select id="s-bb"><option value="on">On (default)</option><option value="off">Off</option></select></div>
-<div class="row"><label for="s-largest">Largest Trade<span class="small">The most Freddie puts into any one trade, up to $2,500. A trade can never be more than the money in your account. Lower means a smaller possible loss and a smaller possible profit per trade.</span></label><input type="number" id="s-largest" min="5" max="2500" step="5" value="2500" inputmode="numeric"></div>
+<div class="row"><label for="s-largest">Max Bet<span class="small">The most Freddie puts into any one trade, up to $2,500. A trade can never be more than the money in your account. Lower means a smaller possible loss and a smaller possible profit per trade.</span></label><input type="number" id="s-largest" min="5" max="2500" step="5" value="2500" inputmode="numeric"></div>
 <div class="row"><label for="s-bank">Bankroll<span class="small">The most Freddie can have in open positions at once. All uses all the cash in your account and grows and shrinks with it. A dollar amount keeps the rest out of play.</span></label><select id="s-bank"><option value="all">All (default)</option><option value="amt">A dollar amount</option></select></div>
 <div class="row" id="bankrow" hidden><label for="s-bankamt">Bankroll Amount<span class="small">In dollars.</span></label><input type="number" id="s-bankamt" min="5" step="5" value="500" inputmode="numeric"></div>
 <div class="row"><label for="s-stop">Lifetime Loss Stop<span class="small">Stops new trades once the account falls to half of its starting balance, until you ask to turn trading back on. With it off, the account could fall to zero.</span></label><select id="s-stop"><option value="on">On, at 50% (default)</option><option value="off">Off</option></select></div>
@@ -317,7 +317,7 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 <tr><td>"help" and your question, such as "help my setup failed"</td><td>Freddie sends your question to Garret and replies that he'll get back to you soon.</td></tr>
 <tr><td>"mode low", "mode medium" or "mode high"</td><td>Freddie switches to that mode starting with its next trade.</td></tr>
 <tr><td>"bankroll all" or "bankroll 500"</td><td>Sets the most Freddie can have in open positions at once. Lowering it doesn't sell open positions; Freddie waits until they are below the new amount before trading more.</td></tr>
-<tr><td>"largest 500"</td><td>Sets the most Freddie puts into any one trade.</td></tr>
+<tr><td>"max bet 500"</td><td>Sets the most Freddie puts into any one trade.</td></tr>
 <tr><td>"basketball on" or "basketball off"</td><td>Turns basketball trading on or off.</td></tr>
 <tr><td>"lifetime stop on" or "lifetime stop off"</td><td>Turns the lifetime loss stop on or off.</td></tr>
 <tr><td>"pause"</td><td>Freddie stops placing new trades and continues managing open ones.</td></tr>
@@ -400,7 +400,7 @@ const visible=s=>!(s.k&&st.have==='yes');
 function settingTexts(){const s=st.set,o=[];
  if(s.mode!=='medium')o.push('mode '+s.mode);
  if(s.bb!=='on')o.push('basketball off');
- const L=Math.max(5,Math.min(2500,Math.round(+s.largest||2500)));if(L!==2500)o.push('largest '+L);
+ const L=Math.max(5,Math.min(2500,Math.round(+s.largest||2500)));if(L!==2500)o.push('max bet '+L);
  if(s.bank==='amt'){const B=Math.max(5,Math.round(+s.bankamt||0));o.push('bankroll '+B)}
  if(s.stop!=='on')o.push('lifetime stop off');
  return o}
