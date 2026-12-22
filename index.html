@@ -159,7 +159,7 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 <template id="t-login">
 <div class="do"><strong>Do This On Your Computer</strong>In your computer's web browser, go to this address and log in to Kalshi. It opens your Profile page.</div>
 <ul class="texts"><li><code>kalshi.com/account/profile</code><button class="copy" data-copy="kalshi.com/account/profile">Copy</button></li></ul>
-<p class="small">An API key lets Freddie place and cancel orders in your account without ever knowing your password. Freddie turns the key you make into its own narrower key, which it uses only to read your account, place and cancel trades, and move cash between the balances inside your Kalshi account.</p>
+<p class="small">An API key lets Freddie place and cancel orders in your account without ever knowing your password. Freddie turns the key you make into its own narrower key, which it uses to read your account, place and cancel trades, and move cash between the balances inside your own Kalshi account so a trade has the cash it needs.</p>
 </template>
 
 <template id="t-create">
@@ -206,7 +206,7 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 <tr><td><strong>Freddie - Do Not Delete</strong></td><td>Keep it. It's Freddie's own key, and deleting it stops Freddie.</td></tr>
 <tr><td><strong>Bot Setup</strong></td><td>Freddie normally deletes it itself. If it's still there, or Freddie asks you to, click its red X.</td></tr>
 </tbody></table>
-<p>Freddie uses its key for three things only: reading your account, placing and canceling trades, and moving cash between the balances inside your own Kalshi account when it needs cash ready for a trade. It will never use the key to withdraw money, send money to anyone, or move money anywhere outside your Kalshi account. Deleting the key on your Profile page stops Freddie immediately.</p>
+<p>With its key, freddie can read your account, place and cancel trades, and move cash between the balances inside your own Kalshi account so a trade has the cash it needs. It never withdraws money or sends it anywhere else. Deleting the key on your Profile page stops Freddie immediately.</p>
 <p>Freddie is now connected, but it won't place any trades until you finish Part 3. You can go back to your phone now.</p>
 <p class="small">Source: <a href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener">Kalshi API Keys documentation</a>.</p>
 </template>
@@ -214,7 +214,7 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 <template id="t-how">
 <p>Freddie places trades on basketball games (NBA and NCAA men's and women's) while they are in progress. It buys teams that are ahead and very likely to win, at prices close to $1 per contract, so each trade risks a large amount to win a small one. Freddie holds each position until the game ends, or sells early if a win no longer looks likely. It does not trade on games before they start.</p>
 <p>Each market is a yes-or-no question, such as whether a team will win a game. A contract costs between 1 cent and 99 cents and pays $1 if the answer is yes and nothing if the answer is no. A contract bought at 95 cents earns 5 cents if it wins and loses 95 cents if it loses.</p>
-<p>Freddie trades in your own Kalshi account, with your own money, so every trade appears in the Kalshi app. It places and cancels trades and can move cash between the balances inside your own Kalshi account so it's ready for a trade. It never withdraws your money, sends it to anyone, or moves it outside your account. No one else ever holds or pools your money.</p>
+<p>Freddie trades in your own Kalshi account, with your own money, so every trade appears in the Kalshi app. Freddie can read your account, place and cancel trades, and move cash between the balances inside your own Kalshi account so a trade has the cash it needs. It never withdraws money or sends it anywhere else. No one else ever holds or pools your money.</p>
 <details><summary>How Freddie Decides</summary>
 <p>Before every trade, Freddie rates the leading team using how strongly the market favored it before the game, the size of its lead and the time left. Each mode buys only teams that meet that mode's own standard, and the more careful the mode, the stronger a team must look and the later in the game Freddie waits. Freddie also watches every open position for signs that a game is turning, and each mode has its own response when it sees one.</p>
 <p>Freddie follows many fixed rules that no participant can change. Those rules aren't shared, and they can change over time, but Garret will answer, to the best of his ability, your questions about how a mode or setting behaves in your account.</p>
