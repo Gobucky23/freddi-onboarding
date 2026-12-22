@@ -369,6 +369,25 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 <p class="small">This page remembers where you left off on this device.</p>
 </template>
 
+<template id="t-uallset">
+<div class="do"><strong>Do This</strong>
+<ol type="a">
+<li>Wait for Freddie to text "All set. Freddie has its new key and is still running." It takes about a minute. Freddie keeps trading the whole time.</li>
+<li>Back on Kalshi, click "I've saved my key" to close the window. You don't need to save it anywhere.</li>
+</ol></div>
+<p>If Freddie texts "The upgrade didn't finish" instead, nothing has changed and Freddie keeps trading with its old key. You can text <strong>upgrade</strong> again, or text <strong>help</strong> followed by what happened.</p>
+</template>
+
+<template id="t-ukeys">
+<div class="do"><strong>Do This On Your Computer</strong>Refresh your Kalshi Profile page and look at the API Keys list.</div>
+<table><thead><tr><th>Key Name</th><th>What To Do</th></tr></thead><tbody>
+<tr><td><strong>Freddie - Do Not Delete</strong></td><td>Keep it. There should be one, and it's Freddie's new key.</td></tr>
+<tr><td><strong>Bot Setup</strong></td><td>Freddie deletes it itself, so it should be gone.</td></tr>
+</tbody></table>
+<p>Never delete a Freddie key yourself unless Freddie's "All set" text names it by the first characters of its API key id. You may see two Freddie keys for a few seconds during the upgrade; that's normal.</p>
+<p>With its key, Freddie can read your account, place and cancel trades, and move cash between the balances inside your own Kalshi account so a trade has the cash it needs. It never withdraws money or sends it anywhere else.</p>
+</template>
+
 <template id="t-udone">
 <p>Freddie is using its new key. Nothing else changes: your settings, history and the 9 am recap stay the same.</p>
 <p>If anything looked different from these steps, text <strong>help</strong> followed by what happened, and Freddie sends your message to Garret.</p>
@@ -465,7 +484,7 @@ function nav(){let h='',last='';S.forEach((s,i)=>{if(!visible(s))return;if(s.p!=
 function gate(){const s=S[st.i];$('next').disabled=!!(s.gate&&!s.gate())}
 function show(focus){const s=S[st.i];
  $('part').textContent=s.p;$('title').textContent=s.t;
- let h=$('t-'+s.id).innerHTML;if(UP)h=h.replace(/<code>setup<\/code>/g,'<code>upgrade</code>').replace(/data-copy="setup"/g,'data-copy="upgrade"').replace('For the rest of Part 2,','For the rest of these steps,');$('body').innerHTML=h;
+ let h=((UP&&$('t-u'+s.id))||$('t-'+s.id)).innerHTML;if(UP)h=h.replace(/<code>setup<\/code>/g,'<code>upgrade</code>').replace(/data-copy="setup"/g,'data-copy="upgrade"').replace('For the rest of Part 2,','For the rest of these steps,');$('body').innerHTML=h;
  $('next').textContent=s.n===undefined?'Next':(s.n||'');$('next').hidden=s.n===null;
  $('back').style.visibility=st.i>S.findIndex(visible)?'visible':'hidden';
  const vis=S.filter(visible),pos=vis.indexOf(s);$('bar').style.width=Math.round(pos/(vis.length-1)*100)+'%';
