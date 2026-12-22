@@ -149,16 +149,16 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 
 <template id="t-computer">
 <div class="warn"><strong>Switch To A Laptop Or Computer Now.</strong> API keys are only on Kalshi's website, not in the app, and you'll copy and paste between Kalshi and Telegram.</div>
-<div class="do"><strong>Do This On Your Computer</strong>
+<div class="do"><strong>Do This</strong>
 <ol type="a">
-<li>Open this same page on your computer, using the link Garret sent you. Then choose Log In To Kalshi from All Steps.</li>
-<li>Log into Telegram on the computer too, using <a href="https://desktop.telegram.org" target="_blank" rel="noopener">Telegram Desktop</a> or <a href="https://web.telegram.org" target="_blank" rel="noopener">Telegram Web</a>, and open your chat with Freddie the Bet Bot.</li>
+<li>Keep this page open on your phone. For the rest of Part 2, read each step here and do it on your computer.</li>
+<li>On your computer, log into Telegram using <a href="https://desktop.telegram.org" target="_blank" rel="noopener">Telegram Desktop</a> or <a href="https://web.telegram.org" target="_blank" rel="noopener">Telegram Web</a>, and open your chat with Freddie the Bet Bot.</li>
 </ol></div>
 </template>
 
 <template id="t-login">
-<div class="do"><strong>Do This On Your Computer</strong>Log in at kalshi.com and go to your Profile page.</div>
-<a class="big" href="https://kalshi.com/account/profile" target="_blank" rel="noopener">Open My Kalshi Profile Page</a>
+<div class="do"><strong>Do This On Your Computer</strong>In your computer's web browser, go to this address and log in to Kalshi. It opens your Profile page.</div>
+<ul class="texts"><li><code>kalshi.com/account/profile</code><button class="copy" data-copy="kalshi.com/account/profile">Copy</button></li></ul>
 <p class="small">An API key lets Freddie place and cancel orders in your account without ever knowing your password. Freddie turns the key you make into a narrower trade-only key, which can't move or withdraw money.</p>
 </template>
 
@@ -201,8 +201,7 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 </template>
 
 <template id="t-keys">
-<div class="do"><strong>Do This On Your Profile Page</strong>Refresh your Profile page and look at the API Keys list.</div>
-<a class="big" href="https://kalshi.com/account/profile" target="_blank" rel="noopener">Open My Kalshi Profile Page</a>
+<div class="do"><strong>Do This On Your Computer</strong>Refresh your Kalshi Profile page and look at the API Keys list.</div>
 <table><thead><tr><th>Key Name</th><th>What To Do</th></tr></thead><tbody>
 <tr><td><strong>Freddie - Do Not Delete</strong></td><td>Keep it. It's Freddie's own trade-only key, and deleting it stops Freddie.</td></tr>
 <tr><td><strong>Bot Setup</strong></td><td>Freddie normally deletes it itself. If it's still there, or Freddie asks you to, click its red X.</td></tr>
@@ -213,7 +212,7 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 </template>
 
 <template id="t-how">
-<p>Freddie places trades on basketball games (NBA and NCAA men's and women's) while they are in progress. Football isn't available yet. It buys teams that are ahead and very likely to win, at prices close to $1 per contract, so each trade risks a large amount to win a small one. Freddie holds each position until the game ends, or sells early if a win no longer looks likely. It does not trade on games before they start.</p>
+<p>Freddie places trades on basketball games (NBA and NCAA men's and women's) while they are in progress. It buys teams that are ahead and very likely to win, at prices close to $1 per contract, so each trade risks a large amount to win a small one. Freddie holds each position until the game ends, or sells early if a win no longer looks likely. It does not trade on games before they start.</p>
 <p>Each market is a yes-or-no question, such as whether a team will win a game. A contract costs between 1 cent and 99 cents and pays $1 if the answer is yes and nothing if the answer is no. A contract bought at 95 cents earns 5 cents if it wins and loses 95 cents if it loses.</p>
 <p>Freddie trades in your own Kalshi account, with your own money, so every trade appears in the Kalshi app. It can place and cancel trades, but it cannot deposit, withdraw or move your money. No one else ever holds or pools your money.</p>
 <details><summary>How Freddie Decides</summary>
@@ -225,7 +224,7 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 <template id="t-mode">
 <p>Each mode is a fixed set of rules that decides how boldly Freddie trades. Medium is the default and is already selected. You can read about each mode in detail in the sections below the choices. You can change modes at any time by texting Freddie, and a change applies to new trades only.</p>
 <div class="modes">
-<label class="mode"><input type="radio" name="mode" value="low" id="mode-low"><h3>Low</h3><p><strong>How it trades:</strong> The fewest trades, placed late in games on the strongest favorites. Sells a large part of a position quickly when a game turns.</p><p><strong>Biggest risk:</strong> Slower growth. A late upset can still cost a large part of the account.</p></label>
+<label class="mode"><input type="radio" name="mode" value="low" id="mode-low"><h3>Low</h3><p><strong>How it trades:</strong> The fewest trades, placed late in games on the strongest favorites. Sells a large part of a position quickly when a game turns.</p><p><strong>Biggest risks:</strong> A late upset can still cost a large part of the account. Low also trades on fewer games, so the account grows more slowly.</p></label>
 <label class="mode"><input type="radio" name="mode" value="medium" id="mode-medium"><h3>Medium (Default)</h3><p><strong>How it trades:</strong> More trades than Low, starting earlier in games, on a wider range of favorites.</p><p><strong>Biggest risk:</strong> Earlier trades give a game more time to turn. One upset can cost a large part of the account.</p></label>
 <label class="mode"><input type="radio" name="mode" value="high" id="mode-high"><h3>High</h3><p><strong>How it trades:</strong> The same games as Medium, with much larger trades, up to the whole account on one game.</p><p><strong>Biggest risk:</strong> One upset can cost the majority of the account in one night.</p></label>
 </div>
@@ -259,12 +258,18 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 </template>
 
 <template id="t-deposit">
-<p>Deposit only money you can afford to lose entirely. Freddie trades from your main Kalshi balance, so there's nothing to move after you deposit.</p>
+<div class="do"><strong>Your First $100 Is Guaranteed</strong>No Time For Losers guarantees your deposits up to $100. If you quit at any time and your account is worth less than what you put in, minus what you took out, we pay you the difference, up to $100. For example, if you deposit $100, quit, and your account holds $60, we pay you $40. The full terms are in Section 6 of your agreement.</div>
+<p>Deposit only money you can afford to lose beyond that guarantee. Freddie trades from your main Kalshi balance, so there's nothing to move after you deposit.</p>
+<table><thead><tr><th>Deposit</th><th>Amount</th></tr></thead><tbody>
+<tr><td>Minimum for Freddie</td><td>$50</td></tr>
+<tr><td>Recommended</td><td>$100</td></tr>
+</tbody></table>
+<p>Kalshi charges a small fee on each trade. Each of Freddie's trades earns only a few cents per dollar, so with less than $50 in the account the profit on a trade may not be more than the fee.</p>
 <div class="do"><strong>Do This In The Kalshi App</strong>
 <ol type="a">
 <li>Tap Add Funds and choose bank transfer.</li>
 <li>Kalshi sends you to Plaid or Aeropay to link your bank. Search for your bank, sign in with your online banking username and password, and pick your checking account. The account must be in your name. You only do this once.</li>
-<li>Enter the amount and confirm. The minimum deposit is $10.</li>
+<li>Enter the amount and confirm. Deposit at least $50; $100 is recommended.</li>
 </ol></div>
 <table><thead><tr><th>Method</th><th>Kalshi Fee</th><th>Speed</th></tr></thead><tbody>
 <tr><td>Bank transfer (recommended)</td><td>None</td><td>Usually 4-5 business days</td></tr>
@@ -277,11 +282,30 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 
 <template id="t-settings">
 <p>Choose each setting below. A later step sends all of them to Freddie at once. Anything you don't change stays at its default.</p>
+<details><summary>How Max Bet And Bankroll Work Together</summary>
+<p>Each trade Freddie makes is the smallest of these amounts:</p>
+<table><thead><tr><th>Limit</th><th>What It Means</th></tr></thead><tbody>
+<tr><td>Your mode</td><td>Low and Medium put up to about a third of the account into one trade. High can put the whole account into one trade.</td></tr>
+<tr><td>Max Bet</td><td>The most any one trade can be, up to $2,500.</td></tr>
+<tr><td>Bankroll</td><td>The most Freddie can have in open trades at once. All means all the cash in your account.</td></tr>
+<tr><td>Your cash</td><td>A trade can never be more than the cash in your account.</td></tr>
+<tr><td>The market</td><td>Freddie only buys what other people are selling at a fair price.</td></tr>
+</tbody></table>
+<p>Max Bet limits each trade, and Bankroll limits all open trades together. When Max Bet is lower than what your mode would put in, Freddie spreads your money across more trades instead of one big one.</p>
+<p>For example, take a $3,000 account in Medium mode, which can put up to about $1,000 into one trade:</p>
+<table><thead><tr><th>Settings</th><th>What Freddie Does</th></tr></thead><tbody>
+<tr><td>Max Bet $2,500, Bankroll All</td><td>Each trade can be up to about $1,000, with up to three open at once.</td></tr>
+<tr><td>Max Bet $250, Bankroll All</td><td>Each trade is at most $250, so Freddie spreads the money across more trades.</td></tr>
+<tr><td>Max Bet $250, Bankroll $500</td><td>Each trade is at most $250, and no more than $500 is in open trades at once. The other $2,500 stays out of play.</td></tr>
+</tbody></table>
+<p>High mode always uses Max Bet $2,500 and Bankroll All. Once a High account grows past $2,500, its money is spread across several trades.</p>
+</details>
+<div class="warn" id="highwarn" hidden><strong>High mode always uses Max Bet $2,500 and Bankroll All.</strong> High is built around large trades, so those two settings are locked while High is selected. If you want smaller trades, choose Low or Medium.</div>
 <div class="row"><label for="s-mode">Risk Mode<span class="small">From the Choose Your Mode step.</span></label><select id="s-mode"><option value="low">Low</option><option value="medium">Medium (default)</option><option value="high">High</option></select></div>
 <div class="row"><label for="s-bb">Basketball<span class="small">NBA and NCAA men's and women's games.</span></label><select id="s-bb"><option value="on">On (default)</option><option value="off">Off</option></select></div>
-<div class="row"><label for="s-largest">Largest Trade<span class="small">The most Freddie puts into any one trade, up to $2,500. A trade can never be more than the money in your account. Lower means a smaller possible loss and a smaller possible profit per trade.</span></label><input type="number" id="s-largest" min="5" max="2500" step="5" value="2500" inputmode="numeric"></div>
+<div class="row"><label for="s-largest">Max Bet<span class="small">The most Freddie puts into any one trade, from $50 up to $2,500. A trade can never be more than the money in your account. Lower means a smaller possible loss and a smaller possible profit per trade.</span></label><input type="number" id="s-largest" min="50" max="2500" step="5" value="2500" inputmode="numeric"></div>
 <div class="row"><label for="s-bank">Bankroll<span class="small">The most Freddie can have in open positions at once. All uses all the cash in your account and grows and shrinks with it. A dollar amount keeps the rest out of play.</span></label><select id="s-bank"><option value="all">All (default)</option><option value="amt">A dollar amount</option></select></div>
-<div class="row" id="bankrow" hidden><label for="s-bankamt">Bankroll Amount<span class="small">In dollars.</span></label><input type="number" id="s-bankamt" min="5" step="5" value="500" inputmode="numeric"></div>
+<div class="row" id="bankrow" hidden><label for="s-bankamt">Bankroll Amount<span class="small">In dollars, at least $50.</span></label><input type="number" id="s-bankamt" min="50" step="5" value="500" inputmode="numeric"></div>
 <div class="row"><label for="s-stop">Lifetime Loss Stop<span class="small">Stops new trades once the account falls to half of its starting balance, until you ask to turn trading back on. With it off, the account could fall to zero.</span></label><select id="s-stop"><option value="on">On, at 50% (default)</option><option value="off">Off</option></select></div>
 </template>
 
@@ -292,40 +316,8 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 <p class="small">If nothing arrives, text <strong>settings</strong> to see what Freddie has, and text any setting that's wrong, such as "mode low".</p>
 </template>
 
-<template id="t-ack">
-<p>Sending your settings and texting "start" are your acknowledgment below. Read it, then check the box to continue.</p>
-<div class="do"><p style="margin:0">When I text "start", or make any selection, through No Time For Losers' designated communication channel, I confirm that I have read this guide as it stands at that time, including the description of each risk mode and setting and the risks that apply to every mode. I make my selections myself, every selection I send is my own, and any setting I don't choose stays at its default. I understand what each mode and setting does and the risks that come with it, and I understand that I can lose some or all of the money in my account. I understand that this guide describes each mode in general terms, that Freddie's detailed rules aren't shared, that No Time For Losers may change those rules at any time, and that this guide gave me enough information to make my selections.</p></div>
-<label class="check"><input type="checkbox" id="ack"><span>I've read the modes, the settings and the risks, and I agree to the acknowledgment above.</span></label>
-</template>
-
-<template id="t-start">
-<div class="do"><strong>Do This In Telegram</strong>Text Freddie the Bet Bot:</div>
-<ul class="texts"><li><code>start</code><button class="copy" data-copy="start">Copy</button></li></ul>
-<p>Freddie confirms that it's on and places its first trade at the next game that fits its rules. If your deposit hasn't cleared yet, Freddie waits for the cash to arrive.</p>
-</template>
-
-<template id="t-done">
-<p><strong>You're all set.</strong> Freddie is trading in your account. Everything below is for day-to-day use, so come back to this page whenever you need it.</p>
-<details open><summary>Texts Freddie Sends You</summary><p>Freddie sends you one recap at 9 am Central Time covering the day before, on any day it traded. The recap shows that day's trades made, won and lost with the net result, the same totals since you started, and your balance. Freddie doesn't text you about each trade; every trade appears in the Kalshi app.</p></details>
-<details><summary>Texting Freddie</summary>
-<p>Send the text shown in the first column, using your own number where there is one. Capitalization doesn't matter, and Freddie confirms every change.</p>
-<table><thead><tr><th>Text Freddie This</th><th>What Happens</th></tr></thead><tbody>
-<tr><td>"balance"</td><td>Freddie replies with your account's cash, the amount in open positions and Freddie's profit so far.</td></tr>
-<tr><td>"settings"</td><td>Freddie replies with your mode, your bankroll and whether it is on or paused.</td></tr>
-<tr><td>"status"</td><td>Freddie replies with whether it is on, your open trades and the dollars in each, and how many live games it is watching, with the scores of the five closest to ending.</td></tr>
-<tr><td>"help"</td><td>Freddie replies with the list of texts it understands.</td></tr>
-<tr><td>"help" and your question, such as "help my setup failed"</td><td>Freddie sends your question to Garret and replies that he'll get back to you soon.</td></tr>
-<tr><td>"mode low", "mode medium" or "mode high"</td><td>Freddie switches to that mode starting with its next trade.</td></tr>
-<tr><td>"bankroll all" or "bankroll 500"</td><td>Sets the most Freddie can have in open positions at once. Lowering it doesn't sell open positions; Freddie waits until they are below the new amount before trading more.</td></tr>
-<tr><td>"largest 500"</td><td>Sets the most Freddie puts into any one trade.</td></tr>
-<tr><td>"basketball on" or "basketball off"</td><td>Turns basketball trading on or off.</td></tr>
-<tr><td>"lifetime stop on" or "lifetime stop off"</td><td>Turns the lifetime loss stop on or off.</td></tr>
-<tr><td>"pause"</td><td>Freddie stops placing new trades and continues managing open ones.</td></tr>
-<tr><td>"start"</td><td>Freddie starts placing trades, either for the first time or after a pause.</td></tr>
-<tr><td>"fee"</td><td>Freddie replies with its profit, the amount already billed and what you would owe if you withdrew today.</td></tr>
-<tr><td>"quit"</td><td>Freddie stops trading in your account permanently and bills any profit that hasn't been billed yet.</td></tr>
-</tbody></table></details>
-<details><summary>Withdrawing Money</summary><p>Withdraw in the Kalshi app as you normally would. Withdrawals to your bank or debit card carry no Kalshi fee. Money in an open position can't be withdrawn until the game ends or the position is sold. If you deposit more later, Freddie starts using the new cash automatically.</p></details>
+<template id="t-terms">
+<p>Tap each section to open it, read it, and check the box at the bottom. You can't continue until both boxes are checked.</p>
 <details><summary>How The Fee Works</summary>
 <p>No Time For Losers charges a fee of 10% of Freddie's profit, counting only Freddie's own trades. You are billed only when you withdraw money to your bank. The fee is 10% of the withdrawal, up to the amount of Freddie's profit that hasn't been billed yet. If you never withdraw, you never owe a fee. The one exception is quitting (texting "quit", deleting Freddie's key on Kalshi, or ending the agreement in writing), which bills all unbilled profit at that time.</p>
 <p>Each bill is sent as an emailed invoice, along with a text that shows the calculation. Payment is due within 7 days by bank transfer, which is free. If an invoice is more than 7 days overdue, Freddie stops placing new trades until it is paid but continues managing open positions. If Freddie loses money after you've paid a fee, that fee isn't refunded. You won't be billed again until Freddie's profit is back above the amount you've already paid on.</p>
@@ -335,7 +327,8 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 <tr><td>Fee (10% of $300)</td><td>$30</td></tr>
 <tr><td>Freddie profit still unbilled</td><td>$100</td></tr>
 <tr><td>Billed later, on a withdrawal or when you quit</td><td>$10</td></tr>
-</tbody></table></details>
+</tbody></table><label class="check"><input type="checkbox" class="agree" id="agree-fee"><span>I understand and agree to the fee.</span></label>
+</details>
 <details><summary>No Manual Trades</summary>
 <p>Kalshi currently offers subaccounts only through its API, so the Kalshi app can't show a Freddie account separately from an account for your own trades. Freddie therefore trades in your main account. A manual trade there could lose profit Freddie earned and leave you owing a fee larger than your balance. For that reason, manual trades are not allowed: don't place your own trades in the account, and don't sell or change Freddie's positions. Freddie detects any trade it didn't make within about a minute.</p>
 <table><thead><tr><th>If You</th><th>What Happens</th></tr></thead><tbody>
@@ -354,7 +347,47 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 <p><strong>Don't make manual changes. Let Freddie trade. You're not smarter than Freddie. YOU WILL LOSE WHAT YOU TRADE MANUALLY, NO MATTER HOW CERTAIN THE TRADE LOOKS. Maybe not this time, but eventually.</strong></p>
 <p class="sig">Sincerely,<br>The guy who lost $800 on a BYU women's basketball game because I thought I was smarter than Freddie.</p>
 <p>If you want to trade on your own, use a different app and keep that account separate. Ask Sydney Sweeney if you need app suggestions.</p>
+<label class="check"><input type="checkbox" class="agree" id="agree-manual"><span>I understand and agree not to make manual trades in my Kalshi account.</span></label>
 </details>
+</template>
+
+<template id="t-ack">
+<p>Sending your settings and texting "start" are your acknowledgment below. Read it, then check the box to continue.</p>
+<div class="do"><p style="margin:0">When I text "start", or make any selection, through No Time For Losers' designated communication channel, I confirm that I have read this guide as it stands at that time, including the description of each risk mode and setting and the risks that apply to every mode. I make my selections myself, every selection I send is my own, and any setting I don't choose stays at its default. I understand what each mode and setting does and the risks that come with it, and I understand that I can lose some or all of the money in my account. I understand that this guide describes each mode in general terms, that Freddie's detailed rules aren't shared, that No Time For Losers may change those rules at any time, and that this guide gave me enough information to make my selections.</p></div>
+<label class="check"><input type="checkbox" id="ack"><span>I've read the modes, the settings and the risks, and I agree to the acknowledgment above.</span></label>
+</template>
+
+<template id="t-start">
+<div class="do"><strong>Do This In Telegram</strong>Text Freddie the Bet Bot:</div>
+<ul class="texts"><li><code>start</code><button class="copy" data-copy="start">Copy</button></li></ul>
+<p>Freddie confirms that it's on and places its first trade at the next game that fits its rules. If your deposit hasn't cleared yet, Freddie waits for the cash to arrive.</p>
+</template>
+
+<template id="t-done">
+<p><strong>You're all set.</strong> Freddie is trading in your account. Everything below is for day-to-day use, so come back to this page whenever you need it.</p>
+<details open><summary>Texts Freddie Sends You</summary><p>Freddie sends you one recap at 9 am Central Time covering the day before, on any day it traded. The recap shows that day's trades made, won and lost with the net result, the same totals since you started, and your balance. Freddie doesn't text you about each trade; every trade appears in the Kalshi app.</p>
+<p>Kalshi can also notify you about each trade. To choose, open the Kalshi app, tap the Menu icon on the Home screen, tap Notification settings, then Predictions, and turn Push or Email on or off for the trade confirmation rows. You can also set it to notify you only above a dollar amount. Source: <a href="https://help.kalshi.com/en/articles/17297679-manage-your-kalshi-email-notifications" target="_blank" rel="noopener">Kalshi Help Center, Manage Your Kalshi Notifications</a>.</p></details>
+<details><summary>Texting Freddie</summary>
+<p>Send the text shown in the first column, using your own number where there is one. Capitalization doesn't matter, and Freddie confirms every change.</p>
+<table><thead><tr><th>Text Freddie This</th><th>What Happens</th></tr></thead><tbody>
+<tr><td>"balance"</td><td>Freddie replies with your account's cash, the amount in open positions and Freddie's profit so far.</td></tr>
+<tr><td>"settings"</td><td>Freddie replies with your mode, your bankroll and whether it is on or paused.</td></tr>
+<tr><td>"status"</td><td>Freddie replies with whether it is on, your open trades and the dollars in each, and how many live games it is watching, with the scores of the five closest to ending.</td></tr>
+<tr><td>"help"</td><td>Freddie replies with the list of texts it understands.</td></tr>
+<tr><td>"help" and your question, such as "help my setup failed"</td><td>Freddie sends your question to Garret and replies that he'll get back to you soon.</td></tr>
+<tr><td>"mode low", "mode medium" or "mode high"</td><td>Freddie switches to that mode starting with its next trade.</td></tr>
+<tr><td>"bankroll all" or "bankroll 500"</td><td>Sets the most Freddie can have in open positions at once. Lowering it doesn't sell open positions; Freddie waits until they are below the new amount before trading more.</td></tr>
+<tr><td>"max bet 500"</td><td>Sets the most Freddie puts into any one trade.</td></tr>
+<tr><td>"basketball on" or "basketball off"</td><td>Turns basketball trading on or off.</td></tr>
+<tr><td>"lifetime stop on" or "lifetime stop off"</td><td>Turns the lifetime loss stop on or off.</td></tr>
+<tr><td>"pause"</td><td>Freddie stops placing new trades and continues managing open ones.</td></tr>
+<tr><td>"start"</td><td>Freddie starts placing trades, either for the first time or after a pause.</td></tr>
+<tr><td>"fee"</td><td>Freddie replies with its profit, the amount already billed and what you would owe if you withdrew today.</td></tr>
+<tr><td>"quit"</td><td>Freddie stops trading in your account permanently and bills any profit that hasn't been billed yet. If your account is worth less than you put in, minus what you took out, we pay you the difference, up to $100.</td></tr>
+</tbody></table></details>
+<details><summary>Withdrawing Money</summary><p>Withdraw in the Kalshi app as you normally would. Withdrawals to your bank or debit card carry no Kalshi fee. Money in an open position can't be withdrawn until the game ends or the position is sold. If you deposit more later, Freddie starts using the new cash automatically.</p></details>
+
+
 </template>
 
 <script>
@@ -380,6 +413,7 @@ const S=[
 {id:'risks',p:'Part 3: Start Trading',t:'Risks That Apply To Every Mode'},
 {id:'deposit',p:'Part 3: Start Trading',t:'Deposit Money'},
 {id:'settings',p:'Part 3: Start Trading',t:'Pick Your Settings'},
+{id:'terms',p:'Part 3: Start Trading',t:'The Fee And No Manual Trades',gate:()=>!!(st.agree&&st.agree['agree-fee']&&st.agree['agree-manual'])},
 {id:'ack',p:'Part 3: Start Trading',t:'Your Acknowledgment',gate:()=>!!st.ack},
 {id:'send',p:'Part 3: Start Trading',t:'Send Your Settings To Freddie'},
 {id:'start',p:'Part 3: Start Trading',t:'Text start',n:'Finish'},
@@ -400,12 +434,15 @@ const visible=s=>!(s.k&&st.have==='yes');
 function settingTexts(){const s=st.set,o=[];
  if(s.mode!=='medium')o.push('mode '+s.mode);
  if(s.bb!=='on')o.push('basketball off');
- const L=Math.max(5,Math.min(2500,Math.round(+s.largest||2500)));if(L!==2500)o.push('largest '+L);
+ const L=Math.max(50,Math.min(2500,Math.round(+s.largest||2500)));if(L!==2500)o.push('max bet '+L);
  if(s.bank==='amt'){const B=Math.max(5,Math.round(+s.bankamt||0));o.push('bankroll '+B)}
  if(s.stop!=='on')o.push('lifetime stop off');
  return o}
-function payload(){const s=st.set,L=Math.max(5,Math.min(2500,Math.round(+s.largest||2500))),B=Math.max(1,Math.round(+s.bankamt||0));
+function payload(){const s=st.set,L=Math.max(50,Math.min(2500,Math.round(+s.largest||2500))),B=Math.max(50,Math.round(+s.bankamt||0));
  return 's_m'+s.mode[0]+'_b'+(s.bb==='on'?1:0)+'_x'+L+'_r'+(s.bank==='amt'?B:'all')+'_l'+(s.stop==='on'?1:0)}
+function highWarn(){const w=$('highwarn');if(!w)return;const x=st.set,h=x.mode==='high';
+ if(h){x.largest=2500;x.bank='all';$('s-largest').value=2500;$('s-bank').value='all';$('bankrow').hidden=true}
+ $('s-largest').disabled=h;$('s-bank').disabled=h;w.hidden=!h}
 function textRow(t){return '<li><code>'+t+'</code><button class="copy" data-copy="'+t+'">Copy</button></li>'}
 function nav(){let h='',last='';S.forEach((s,i)=>{if(!visible(s))return;if(s.p!==last){h+='<h3>'+s.p+'</h3>';last=s.p}
  const d=st.done.includes(s.id);h+='<button data-go="'+i+'" class="'+(i===st.i?'on ':'')+(d?'done':'')+'"><b>'+(d?'✓':'')+'</b>'+s.t+'</button>'});$('nav').innerHTML=h}
@@ -420,9 +457,11 @@ function show(focus){const s=S[st.i];
  if(s.id==='ready')document.querySelectorAll('.need').forEach(c=>{c.checked=!!(st.need||{})[c.id]});
  if(s.id==='have'&&st.have)$('have-'+st.have).checked=true;
  if(s.id==='mode'&&st.mode)$('mode-'+st.mode).checked=true;
+ if(s.id==='settings')highWarn();
  if(s.id==='settings'){const m=st.set;$('s-mode').value=m.mode;$('s-bb').value=m.bb;$('s-largest').value=m.largest;$('s-bank').value=m.bank;$('s-bankamt').value=m.bankamt;$('s-stop').value=m.stop;$('bankrow').hidden=m.bank!=='amt'}
- if(s.id==='send'){if(CODE)$('sendbtn').href='https://t.me/FreddietheBetBot?start='+payload();else $('sendbtn').hidden=true}
+ if(s.id==='send'){$('sendbtn').href='https://t.me/FreddietheBetBot?start='+payload()}
  if(s.id==='ack')$('ack').checked=!!st.ack;
+ if(s.id==='terms')document.querySelectorAll('.agree').forEach(c=>{c.checked=!!(st.agree||{})[c.id]});
  gate();nav();
  if(history.replaceState)try{history.replaceState(null,'',location.pathname+location.search+'#'+s.id)}catch(e){}
  if(focus){$('title').focus({preventScroll:true});window.scrollTo(0,0)}
@@ -437,9 +476,11 @@ document.addEventListener('change',e=>{const t=e.target;
  if(t.name==='have')st.have=t.value;
  if(t.name==='mode'){st.mode=t.value;st.set.mode=t.value}
  if(t.id==='ack')st.ack=t.checked;
+ if(t.classList.contains('agree')){st.agree=st.agree||{};st.agree[t.id]=t.checked}
  const m={'s-mode':'mode','s-bb':'bb','s-largest':'largest','s-bank':'bank','s-bankamt':'bankamt','s-stop':'stop'}[t.id];
  if(m){st.set[m]=t.value;if(m==='mode')st.mode=t.value;if(m==='bank')$('bankrow').hidden=t.value!=='amt'}
- gate();save()});
+ if(t.id==='s-largest'||t.id==='s-bankamt'){const v=Math.round(+t.value||0),lo=50,hi=t.id==='s-largest'?2500:1e9;const c=Math.max(lo,Math.min(hi,v||lo));t.value=c;st.set[m]=c}
+ highWarn();gate();save()});
 document.addEventListener('click',e=>{const b=e.target.closest('.copy');if(!b)return;
  const txt=b.dataset.copy;const ok=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)};
  try{navigator.clipboard.writeText(txt).then(ok,()=>{b.textContent='Type it'})}catch(err){b.textContent='Type it'}});
