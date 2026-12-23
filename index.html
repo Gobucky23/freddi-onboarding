@@ -456,7 +456,8 @@ const CODE=(Q.get('c')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,64);
 const NAME=(Q.get('n')||'').slice(0,60);
 const BOT=CODE?'https://t.me/FreddietheBetBot?start='+CODE:'';
 document.getElementById('who').textContent=NAME?'Prepared For '+NAME:'';
-const UP=Q.get('u')==='1';
+const UPGRADE_OPEN=false;// turn on once the first real cash move is confirmed
+const UP=UPGRADE_OPEN&&Q.get('u')==='1';
 if(UP)S.forEach(s=>{if(s.u)s.p='Upgrade Freddie\'s Key';if(s.id==='paste')s.t='Text upgrade And Paste Your Key'});
 const KEY='freddie-setup-'+(CODE||'none')+(UP?'-upgrade':'');
 let st={i:0,done:[],mode:'medium',have:'',ack:false,set:{mode:'medium',bb:'on',fb:'on',largest:2500,bank:'all',bankamt:500,stop:'on'}};
