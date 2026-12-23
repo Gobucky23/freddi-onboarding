@@ -159,7 +159,7 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 <template id="t-login">
 <div class="do"><strong>Do This On Your Computer</strong>In your computer's web browser, go to this address and log in to Kalshi. It opens your Profile page.</div>
 <ul class="texts"><li><code>kalshi.com/account/profile</code><button class="copy" data-copy="kalshi.com/account/profile">Copy</button></li></ul>
-<p class="small">An API key lets Freddie place and cancel orders in your account without ever knowing your password. Freddie turns the key you make into a narrower trade-only key, which can't move or withdraw money.</p>
+<p class="small">An API key lets Freddie place and cancel orders in your account without ever knowing your password. Freddie turns the key you make into its own narrower key, which it uses to read your account, place and cancel trades, and move cash between the balances inside your own Kalshi account so a trade has the cash it needs.</p>
 </template>
 
 <template id="t-create">
@@ -168,7 +168,7 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 <li>In the API Keys section, click Create New API Key.</li>
 <li>If Kalshi asks you to verify your location, allow it and continue.</li>
 <li>Name the key <strong>Bot Setup</strong>.</li>
-<li>If Kalshi shows permission options, leave full access selected. Freddie needs it for about a minute to make its own trade-only key, then deletes this one.</li>
+<li>If Kalshi shows permission options, leave full access selected. Freddie needs it for about a minute to make its own narrower key, then deletes this one.</li>
 </ol></div>
 </template>
 
@@ -203,10 +203,10 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 <template id="t-keys">
 <div class="do"><strong>Do This On Your Computer</strong>Refresh your Kalshi Profile page and look at the API Keys list.</div>
 <table><thead><tr><th>Key Name</th><th>What To Do</th></tr></thead><tbody>
-<tr><td><strong>Freddie - Do Not Delete</strong></td><td>Keep it. It's Freddie's own trade-only key, and deleting it stops Freddie.</td></tr>
+<tr><td><strong>Freddie - Do Not Delete</strong></td><td>Keep it. It's Freddie's own key, and deleting it stops Freddie.</td></tr>
 <tr><td><strong>Bot Setup</strong></td><td>Freddie normally deletes it itself. If it's still there, or Freddie asks you to, click its red X.</td></tr>
 </tbody></table>
-<p>Freddie's key can only read your account and place or cancel trades. It cannot move or withdraw money. Deleting it on your Profile page stops Freddie immediately.</p>
+<p>With its key, Freddie can read your account, place and cancel trades, and move cash between the balances inside your own Kalshi account so a trade has the cash it needs. It never withdraws money or sends it anywhere else. Deleting the key on your Profile page stops Freddie immediately.</p>
 <p>Freddie is now connected, but it won't place any trades until you finish Part 3. You can go back to your phone now.</p>
 <p class="small">Source: <a href="https://docs.kalshi.com/getting_started/api_keys" target="_blank" rel="noopener">Kalshi API Keys documentation</a>.</p>
 </template>
@@ -214,7 +214,7 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 <template id="t-how">
 <p>Freddie places trades on basketball games (NBA and NCAA men's and women's) while they are in progress. It buys teams that are ahead and very likely to win, at prices close to $1 per contract, so each trade risks a large amount to win a small one. Freddie holds each position until the game ends, or sells early if a win no longer looks likely. It does not trade on games before they start.</p>
 <p>Each market is a yes-or-no question, such as whether a team will win a game. A contract costs between 1 cent and 99 cents and pays $1 if the answer is yes and nothing if the answer is no. A contract bought at 95 cents earns 5 cents if it wins and loses 95 cents if it loses.</p>
-<p>Freddie trades in your own Kalshi account, with your own money, so every trade appears in the Kalshi app. It can place and cancel trades, but it cannot deposit, withdraw or move your money. No one else ever holds or pools your money.</p>
+<p>Freddie trades in your own Kalshi account, with your own money, so every trade appears in the Kalshi app. Freddie can read your account, place and cancel trades, and move cash between the balances inside your own Kalshi account so a trade has the cash it needs. It never withdraws money or sends it anywhere else. No one else ever holds or pools your money.</p>
 <details><summary>How Freddie Decides</summary>
 <p>Before every trade, Freddie rates the leading team using how strongly the market favored it before the game, the size of its lead and the time left. Each mode buys only teams that meet that mode's own standard, and the more careful the mode, the stronger a team must look and the later in the game Freddie waits. Freddie also watches every open position for signs that a game is turning, and each mode has its own response when it sees one.</p>
 <p>Freddie follows many fixed rules that no participant can change. Those rules aren't shared, and they can change over time, but Garret will answer, to the best of his ability, your questions about how a mode or setting behaves in your account.</p>
@@ -363,6 +363,36 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 <p>Freddie confirms that it's on and places its first trade at the next game that fits its rules. If your deposit hasn't cleared yet, Freddie waits for the cash to arrive.</p>
 </template>
 
+<template id="t-uwelcome">
+<p>Garret is giving Freddie a new key in your Kalshi account. With the new key, Freddie can read your account, place and cancel trades, and move cash between the balances inside your own Kalshi account so a trade has the cash it needs. It never withdraws money or sends it anywhere else.</p>
+<p>This takes about 5 minutes on a computer. Your trades, history, balance and settings stay exactly as they are, and Freddie keeps trading as usual.</p>
+<p class="small">This page remembers where you left off on this device.</p>
+</template>
+
+<template id="t-uallset">
+<div class="do"><strong>Do This</strong>
+<ol type="a">
+<li>Wait for Freddie to text "All set. Freddie has its new key and is still running." It takes about a minute. Freddie keeps trading the whole time.</li>
+<li>Back on Kalshi, click "I've saved my key" to close the window. You don't need to save it anywhere.</li>
+</ol></div>
+<p>If Freddie texts "The upgrade didn't finish" instead, nothing has changed and Freddie keeps trading with its old key. You can text <strong>upgrade</strong> again, or text <strong>help</strong> followed by what happened.</p>
+</template>
+
+<template id="t-ukeys">
+<div class="do"><strong>Do This On Your Computer</strong>Refresh your Kalshi Profile page and look at the API Keys list.</div>
+<table><thead><tr><th>Key Name</th><th>What To Do</th></tr></thead><tbody>
+<tr><td><strong>Freddie - Do Not Delete</strong></td><td>Keep it. There should be one, and it's Freddie's new key.</td></tr>
+<tr><td><strong>Bot Setup</strong></td><td>Freddie deletes it itself, so it should be gone.</td></tr>
+</tbody></table>
+<p>Never delete a Freddie key yourself unless Freddie's "All set" text names it by the first characters of its API key id. You may see two Freddie keys for a few seconds during the upgrade; that's normal.</p>
+<p>With its key, Freddie can read your account, place and cancel trades, and move cash between the balances inside your own Kalshi account so a trade has the cash it needs. It never withdraws money or sends it anywhere else.</p>
+</template>
+
+<template id="t-udone">
+<p>Freddie is using its new key. Nothing else changes: your settings, history and the 9 am recap stay the same.</p>
+<p>If anything looked different from these steps, text <strong>help</strong> followed by what happened, and Freddie sends your message to Garret.</p>
+</template>
+
 <template id="t-done">
 <p><strong>You're all set.</strong> Freddie is trading in your account. Everything below is for day-to-day use, so come back to this page whenever you need it.</p>
 <details open><summary>Texts Freddie Sends You</summary><p>Freddie sends you one recap at 9 am Central Time covering the day before, on any day it traded. The recap shows that day's trades made, won and lost with the net result, the same totals since you started, and your balance. Freddie doesn't text you about each trade; every trade appears in the Kalshi app.</p>
@@ -393,6 +423,7 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 <script>
 {
 const S=[
+{id:'uwelcome',p:'Getting Started',t:'Upgrade Freddie\'s Key',uo:1},
 {id:'welcome',p:'Getting Started',t:'Welcome To Freddie'},
 {id:'have',p:'Part 1: Create Your Kalshi Account',t:'Do You Already Have A Kalshi Account?',gate:()=>!!st.have},
 {id:'ready',p:'Part 1: Create Your Kalshi Account',t:'Have These Ready',k:1,gate:()=>[...document.querySelectorAll('.need')].every(c=>c.checked)},
@@ -401,13 +432,14 @@ const S=[
 {id:'verify',p:'Part 1: Create Your Kalshi Account',t:'Verify Your Identity',k:1},
 {id:'approve',p:'Part 1: Create Your Kalshi Account',t:'Wait For Approval',k:1},
 {id:'telegram',p:'Part 2: Connect Freddie',t:'Get Telegram And Say Hi To Freddie'},
-{id:'computer',p:'Part 2: Connect Freddie',t:'Move To Your Computer'},
-{id:'login',p:'Part 2: Connect Freddie',t:'Log In To Kalshi'},
-{id:'create',p:'Part 2: Connect Freddie',t:'Create An API Key Named Bot Setup'},
-{id:'shown',p:'Part 2: Connect Freddie',t:'Leave Your Key On Screen'},
-{id:'paste',p:'Part 2: Connect Freddie',t:'Text setup And Paste Your Key'},
-{id:'allset',p:'Part 2: Connect Freddie',t:'Wait For All Set'},
-{id:'keys',p:'Part 2: Connect Freddie',t:'Check Your API Keys'},
+{id:'computer',u:1,p:'Part 2: Connect Freddie',t:'Move To Your Computer'},
+{id:'login',u:1,p:'Part 2: Connect Freddie',t:'Log In To Kalshi'},
+{id:'create',u:1,p:'Part 2: Connect Freddie',t:'Create An API Key Named Bot Setup'},
+{id:'shown',u:1,p:'Part 2: Connect Freddie',t:'Leave Your Key On Screen'},
+{id:'paste',u:1,p:'Part 2: Connect Freddie',t:'Text setup And Paste Your Key'},
+{id:'allset',u:1,p:'Part 2: Connect Freddie',t:'Wait For All Set'},
+{id:'keys',u:1,p:'Part 2: Connect Freddie',t:'Check Your API Keys'},
+{id:'udone',p:'Day To Day',t:'You\'re All Set',n:null,uo:1},
 {id:'how',p:'Part 3: Start Trading',t:'How Freddie Works'},
 {id:'mode',p:'Part 3: Start Trading',t:'Choose Your Mode',gate:()=>!!st.mode},
 {id:'risks',p:'Part 3: Start Trading',t:'Risks That Apply To Every Mode'},
@@ -424,13 +456,17 @@ const CODE=(Q.get('c')||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,64);
 const NAME=(Q.get('n')||'').slice(0,60);
 const BOT=CODE?'https://t.me/FreddietheBetBot?start='+CODE:'';
 document.getElementById('who').textContent=NAME?'Prepared For '+NAME:'';
-const KEY='freddie-setup-'+(CODE||'none');
+const UPGRADE_OPEN=false;// turn on once the first real cash move is confirmed
+const UP=UPGRADE_OPEN&&Q.get('u')==='1';
+if(UP)S.forEach(s=>{if(s.u)s.p='Upgrade Freddie\'s Key';if(s.id==='paste')s.t='Text upgrade And Paste Your Key'});
+const KEY='freddie-setup-'+(CODE||'none')+(UP?'-upgrade':'');
 let st={i:0,done:[],mode:'medium',have:'',ack:false,set:{mode:'medium',bb:'on',fb:'on',largest:2500,bank:'all',bankamt:500,stop:'on'}};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st=Object.assign(st,s,{set:Object.assign(st.set,s.set||{})})}catch(e){}
 const $=i=>document.getElementById(i);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const idx=id=>S.findIndex(s=>s.id===id);
-const visible=s=>!(s.k&&st.have==='yes');
+const visible=s=>UP?!!(s.u||s.uo):!s.uo&&!(s.k&&st.have==='yes');
+if(!visible(S[st.i]))st.i=S.findIndex(visible);
 function settingTexts(){const s=st.set,o=[];
  if(s.mode!=='medium')o.push('mode '+s.mode);
  if(s.bb!=='on')o.push('basketball off');
@@ -449,9 +485,9 @@ function nav(){let h='',last='';S.forEach((s,i)=>{if(!visible(s))return;if(s.p!=
 function gate(){const s=S[st.i];$('next').disabled=!!(s.gate&&!s.gate())}
 function show(focus){const s=S[st.i];
  $('part').textContent=s.p;$('title').textContent=s.t;
- $('body').innerHTML=$('t-'+s.id).innerHTML;
+ let h=((UP&&$('t-u'+s.id))||$('t-'+s.id)).innerHTML;if(UP)h=h.replace(/<code>setup<\/code>/g,'<code>upgrade</code>').replace(/data-copy="setup"/g,'data-copy="upgrade"').replace('For the rest of Part 2,','For the rest of these steps,');$('body').innerHTML=h;
  $('next').textContent=s.n===undefined?'Next':(s.n||'');$('next').hidden=s.n===null;
- $('back').style.visibility=st.i?'visible':'hidden';
+ $('back').style.visibility=st.i>S.findIndex(visible)?'visible':'hidden';
  const vis=S.filter(visible),pos=vis.indexOf(s);$('bar').style.width=Math.round(pos/(vis.length-1)*100)+'%';
  document.querySelectorAll('[data-link=bot]').forEach(a=>{if(BOT)a.href=BOT;else a.hidden=true});document.querySelectorAll('[data-nobot]').forEach(e=>e.hidden=!!BOT);
  if(s.id==='ready')document.querySelectorAll('.need').forEach(c=>{c.checked=!!(st.need||{})[c.id]});
@@ -468,7 +504,7 @@ function show(focus){const s=S[st.i];
  save()}
 function go(i){st.i=Math.max(0,Math.min(S.length-1,i));$('nav').classList.remove('show');$('menu').setAttribute('aria-expanded','false');show(true)}
 $('next').addEventListener('click',()=>{const s=S[st.i];if(!st.done.includes(s.id))st.done.push(s.id);let j=st.i+1;while(j<S.length&&!visible(S[j]))j++;go(j)});
-$('back').addEventListener('click',()=>{let j=st.i-1;while(j>0&&!visible(S[j]))j--;go(j)});
+$('back').addEventListener('click',()=>{let j=st.i-1;while(j>=0&&!visible(S[j]))j--;if(j>=0)go(j)});
 $('nav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)});
 $('menu').addEventListener('click',()=>{const n=$('nav').classList.toggle('show');$('menu').setAttribute('aria-expanded',n)});
 document.addEventListener('change',e=>{const t=e.target;
@@ -484,9 +520,9 @@ document.addEventListener('change',e=>{const t=e.target;
 document.addEventListener('click',e=>{const b=e.target.closest('.copy');if(!b)return;
  const txt=b.dataset.copy;const ok=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)};
  try{navigator.clipboard.writeText(txt).then(ok,()=>{b.textContent='Type it'})}catch(err){b.textContent='Type it'}});
-function fromHash(){const h=location.hash.slice(1);const i=idx(h);if(i>=0&&i!==st.i){st.i=i;show(true)}}
+function fromHash(){const h=location.hash.slice(1);const i=idx(h);if(i>=0&&i!==st.i&&visible(S[i])){st.i=i;show(true)}}
 addEventListener('hashchange',fromHash);
-const hi=idx(location.hash.slice(1));if(hi>=0)st.i=hi;
+const hi=idx(location.hash.slice(1));if(hi>=0&&visible(S[hi]))st.i=hi;
 window.claude?.hot?.snapshot?.(()=>st);
 show(false);
 }
