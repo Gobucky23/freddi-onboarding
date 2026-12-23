@@ -226,11 +226,11 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 <div class="modes">
 <label class="mode"><input type="radio" name="mode" value="low" id="mode-low"><h3>Low</h3><p><strong>How it trades:</strong> The fewest trades, placed late in games on the strongest favorites. Sells a large part of a position quickly when a game turns.</p><p><strong>Biggest risks:</strong> A late upset can still cost a large part of the account. Low also trades on fewer games, so the account grows more slowly.</p></label>
 <label class="mode"><input type="radio" name="mode" value="medium" id="mode-medium"><h3>Medium (Default)</h3><p><strong>How it trades:</strong> More trades than Low, starting earlier in games, on a wider range of favorites.</p><p><strong>Biggest risk:</strong> Earlier trades give a game more time to turn. One upset can cost a large part of the account.</p></label>
-<label class="mode"><input type="radio" name="mode" value="high" id="mode-high"><h3>High</h3><p><strong>How it trades:</strong> The same games as Medium, with much larger trades, up to the whole account on one game.</p><p><strong>Biggest risk:</strong> One upset can cost the majority of the account in one night.</p></label>
+<label class="mode"><input type="radio" name="mode" value="high" id="mode-high"><h3>High</h3><p><strong>How it trades:</strong> The same games as Medium, with much larger trades, up to 60% of the account on one game.</p><p><strong>Biggest risk:</strong> One upset can cost the majority of the account in one night.</p></label>
 </div>
 <details><summary>Compare The Modes</summary>
 <table><thead><tr><th>What Changes</th><th>Low</th><th>Medium</th><th>High</th></tr></thead><tbody>
-<tr><td>Most on one trade</td><td>Up to one third</td><td>Up to one third</td><td>Up to the whole account</td></tr>
+<tr><td>Most on one trade</td><td>Up to one third</td><td>Up to one third</td><td>Up to 60%</td></tr>
 <tr><td>How early it trades</td><td>Late only</td><td>From halftime</td><td>From halftime</td></tr>
 <tr><td>Teams it buys</td><td>Strongest favorites only</td><td>Wider range</td><td>Wider range</td></tr>
 <tr><td>Sold when a game turns</td><td>A large part</td><td>A smaller part</td><td>The largest part</td></tr>
@@ -240,7 +240,7 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 <details><summary>Medium Mode In Detail</summary>
 <p>Medium mode trades earlier in games than Low and on a wider range of favorites. When a game turns against it, Medium sells a smaller part of the position than Low does. That keeps more of the position in play if the team recovers, as favored teams with the lead usually do, but recovers less money if the team goes on to lose. The main risk in Medium mode is that earlier trades leave more time for a game to turn around. Medium also buys teams that were not the strongest favorites before the game, and those teams lose more often.</p></details>
 <details><summary>High Mode In Detail</summary>
-<p>High mode trades the same kinds of games as Medium, but it can put up to the full balance of the account on a single game, and it is more willing to make its largest trades earlier in the game. When a game turns against it, High sells the largest part of the position of any mode, because its positions are larger and it is built not to risk the entire balance of the account. The tradeoff is that each early sale locks in a smaller loss, those smaller losses can add up over time, and many of the teams it sells go on to win close games. The main risk in High mode is size. Because so much of the account can ride on a few games, a single upset can cost a large share of the account in one night, and several upsets in a row could cost most of it. High mode can grow fastest, because it puts large amounts of available cash to work to make the most money per trade, and it can also fall fastest.</p></details>
+<p>High mode trades the same kinds of games as Medium, but it can put up to 60% of the account on a single game, and it is more willing to make its largest trades earlier in the game. When a game turns against it, High sells the largest part of the position of any mode, because its positions are larger and it is built not to risk the entire balance of the account. The tradeoff is that each early sale locks in a smaller loss, those smaller losses can add up over time, and many of the teams it sells go on to win close games. The main risk in High mode is size. Because so much of the account can ride on a few games, a single upset can cost a large share of the account in one night, and several upsets in a row could cost most of it. High mode can grow fastest, because it puts large amounts of available cash to work to make the most money per trade, and it can also fall fastest.</p></details>
 <details><summary>Rules Every Mode Shares</summary>
 <p>In every mode, Freddie buys only the team that is ahead and only buys contracts priced as near-certain winners, close to $1. Freddie does not make a trade smaller than $5. Freddie never trades a game before it starts. It may combine two or more games into one position, called a combo, which pays only if every team in it wins. A combo pays a little more than a single position, but it loses if any one of its teams loses. Freddie may sell a position early to lock in a win, and it sells part or all of a position when a game turns against it. Freddie may also hold, sell or skip a trade for reasons this page does not describe. Changing the mode affects new trades only; positions already open keep following the rules of the mode they were placed under until they close.</p></details>
 </template>
@@ -285,7 +285,7 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 <details><summary>How Max Bet And Bankroll Work Together</summary>
 <p>Each trade Freddie makes is the smallest of these amounts:</p>
 <table><thead><tr><th>Limit</th><th>What It Means</th></tr></thead><tbody>
-<tr><td>Your mode</td><td>Low and Medium put up to about a third of the account into one trade. High can put the whole account into one trade.</td></tr>
+<tr><td>Your mode</td><td>Low and Medium put up to about a third of the account into one trade. High can put up to 60% of the account into one trade.</td></tr>
 <tr><td>Max Bet</td><td>The most any one trade can be, up to $2,500.</td></tr>
 <tr><td>Bankroll</td><td>The most Freddie can have in open trades at once. All means all the cash in your account.</td></tr>
 <tr><td>Your cash</td><td>A trade can never be more than the cash in your account.</td></tr>
@@ -298,7 +298,7 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 <tr><td>Max Bet $250, Bankroll All</td><td>Each trade is at most $250, so Freddie spreads the money across more trades.</td></tr>
 <tr><td>Max Bet $250, Bankroll $500</td><td>Each trade is at most $250, and no more than $500 is in open trades at once. The other $2,500 stays out of play.</td></tr>
 </tbody></table>
-<p>High mode always uses Max Bet $2,500 and Bankroll All. Once a High account grows past $2,500, its money is spread across several trades.</p>
+<p>High mode always uses Max Bet $2,500 and Bankroll All. Each High trade is up to 60% of the account or $2,500, whichever is smaller, so the rest of the money stays available for other trades.</p>
 </details>
 <div class="warn" id="highwarn" hidden><strong>High mode always uses Max Bet $2,500 and Bankroll All.</strong> High is built around large trades, so those two settings are locked while High is selected. If you want smaller trades, choose Low or Medium.</div>
 <div class="row"><label for="s-mode">Risk Mode<span class="small">From the Choose Your Mode step.</span></label><select id="s-mode"><option value="low">Low</option><option value="medium">Medium (default)</option><option value="high">High</option></select></div>
