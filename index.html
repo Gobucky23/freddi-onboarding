@@ -276,6 +276,7 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 
 <template id="t-risks">
 <p>These risks apply whatever mode and settings you choose. No choice on this page removes them. Open each one and read it.</p>
+<p class="warn" id="riskleft"></p>
 <details><summary>Near-Certain Positions Still Lose</summary><p>A team priced at 95 cents is expected to lose about one game in twenty. Freddie's approach wins small amounts often and loses large amounts rarely. A single loss can erase the profit from dozens of wins, and losses can come close together.</p></details>
 <details><summary>Selling Early Does Not Always Work</summary><p>Freddie's plan for limiting losses depends on selling a position before the game ends. Prices in a game can move in seconds, and there may be no buyer at a fair price when Freddie needs one. A sale can therefore recover much less than expected, or nothing at all.</p></details>
 <details><summary>The Rules Were Tested On Past Games</summary><p>Freddie's rules were tested on last season's games and on a small number of recent nights. Past games do not guarantee future results, and some rules rest on very little data. The rules change as we learn, and a change can make results better or worse.</p></details>
@@ -472,7 +473,7 @@ const S=[
 {id:'udone',p:'Day To Day',t:'You\'re All Set',n:null,uo:1},
 {id:'how',p:'Part 3: Start Trading',t:'How Freddie Works'},
 {id:'mode',p:'Part 3: Start Trading',t:'Choose Your Mode',gate:()=>!!st.mode},
-{id:'risks',p:'Part 3: Start Trading',t:'Risks That Apply To Every Mode'},
+{id:'risks',p:'Part 3: Start Trading',t:'Risks That Apply To Every Mode',gate:()=>riskLeft().length===0},
 {id:'deposit',p:'Part 3: Start Trading',t:'Deposit Money'},
 {id:'settings',p:'Part 3: Start Trading',t:'Pick Your Settings'},
 {id:'terms',p:'Part 3: Start Trading',t:'The Fee And No Manual Trades',gate:()=>!!(st.agree&&st.agree['agree-fee']&&st.agree['agree-manual'])},
@@ -509,6 +510,11 @@ function payload(){const s=st.set,L=Math.max(50,Math.min(2500,Math.round(+s.larg
 function highWarn(){const w=$('highwarn');if(!w)return;const x=st.set,h=x.mode==='high';
  if(h){x.largest=2500;x.bank='all';$('s-largest').value=2500;$('s-bank').value='all';$('bankrow').hidden=true}
  $('s-largest').disabled=h;$('s-bank').disabled=h;w.hidden=!h}
+function riskList(){return [...document.querySelectorAll('#t-risks')[0].content.querySelectorAll('details summary')].map(x=>x.textContent)}
+function riskLeft(){const o=st.risks||[];return riskList().filter(t=>!o.includes(t))}
+function riskShow(){const w=$('riskleft');if(!w)return;const L=riskLeft();
+ document.querySelectorAll('#body details summary').forEach(x=>{const d=(st.risks||[]).includes(x.textContent.replace(/^✓ /,''));if(d&&!x.textContent.startsWith('✓ '))x.textContent='✓ '+x.textContent});
+ w.hidden=!L.length;w.innerHTML='<strong>Open every risk before you continue.</strong> Next turns on once you have read all of them. Still to open: '+L.join(', ')+'.'}
 function textRow(t){return '<li><code>'+t+'</code><button class="copy" data-copy="'+t+'">Copy</button></li>'}
 function nav(){let h='',last='';S.forEach((s,i)=>{if(!visible(s))return;if(s.p!==last){h+='<h3>'+s.p+'</h3>';last=s.p}
  const d=st.done.includes(s.id);h+='<button data-go="'+i+'" class="'+(i===st.i?'on ':'')+(d?'done':'')+'"><b>'+(d?'✓':'')+'</b>'+s.t+'</button>'});$('nav').innerHTML=h}
@@ -524,6 +530,7 @@ function show(focus){const s=S[st.i];
  if(s.id==='have'&&st.have)$('have-'+st.have).checked=true;
  if(s.id==='mode'&&st.mode)$('mode-'+st.mode).checked=true;
  if(s.id==='settings')highWarn();
+ if(s.id==='risks')riskShow();
  if(s.id==='settings'){const m=st.set;$('s-mode').value=m.mode;$('s-bb').value=m.bb;$('s-largest').value=m.largest;$('s-bank').value=m.bank;$('s-bankamt').value=m.bankamt;$('s-stop').value=m.stop;$('bankrow').hidden=m.bank!=='amt'}
  if(s.id==='send'){$('sendbtn').href='https://t.me/FreddietheBetBot?start='+payload()}
  if(s.id==='ack')$('ack').checked=!!st.ack;
@@ -552,6 +559,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('.copy');if(!b)re
  try{navigator.clipboard.writeText(txt).then(ok,()=>{b.textContent='Type it'})}catch(err){b.textContent='Type it'}});
 function fromHash(){const h=location.hash.slice(1);const i=idx(h);if(i>=0&&i!==st.i&&visible(S[i])){st.i=i;show(true)}}
 addEventListener('hashchange',fromHash);
+document.addEventListener('toggle',e=>{const d=e.target;if(S[st.i].id!=='risks'||!d.open||d.tagName!=='DETAILS')return;
+ const t=d.querySelector('summary').textContent.replace(/^✓ /,'');st.risks=st.risks||[];if(!st.risks.includes(t))st.risks.push(t);riskShow();gate();save()},true);
 const hi=idx(location.hash.slice(1));if(hi>=0&&visible(S[hi]))st.i=hi;
 window.claude?.hot?.snapshot?.(()=>st);
 show(false);
