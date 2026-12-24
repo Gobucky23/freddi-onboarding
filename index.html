@@ -288,8 +288,18 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 </template>
 
 <template id="t-deposit">
-<div class="do"><strong>Your First $100 Is Guaranteed</strong>No Time For Losers guarantees your deposits up to $100. If you quit at any time and your account is worth less than what you put in, minus what you took out, we pay you the difference, up to $100. For example, if you deposit $100, quit, and your account holds $60, we pay you $40. The full terms are in Section 6 of your agreement.</div>
-<p>If you already have money in your Kalshi account, from an earlier deposit or from when Kalshi asked at sign-up, check that your balance is at least $50 and tap Next. Add more if you want to reach the recommended $100.</p>
+<div class="do"><strong>Do You Already Have Money In Your Kalshi Account?</strong>Check your balance in the Kalshi app, then pick one.
+<label><input type="radio" name="dep" value="ok" id="dep-ok"> Yes, $50 or more</label><br>
+<label><input type="radio" name="dep" value="low" id="dep-low"> Yes, but less than $50</label><br>
+<label><input type="radio" name="dep" value="none" id="dep-none"> No, not yet</label></div>
+<div data-dep="ok" hidden>
+<p><strong>You're ready, so there's nothing to deposit. Tap Next to skip the deposit instructions.</strong></p>
+<p>Freddie trades with your whole Kalshi balance, including money that was there before Freddie, unless you set a lower Bankroll on the next step. In High mode, Bankroll is always All.</p>
+</div>
+<div data-dep="low" hidden><p><strong>Add enough to bring your balance to at least $50.</strong> $100 is recommended. The instructions are below.</p></div>
+<div class="do" data-dep="ok low none" hidden><strong>Your First $100 Is Guaranteed</strong>No Time For Losers guarantees your deposits up to $100. If you quit at any time and your account is worth less than what you put in, minus what you took out, we pay you the difference, up to $100. For example, if you deposit $100, quit, and your account holds $60, we pay you $40. The full terms are in Section 6 of your agreement.</div>
+<p data-dep="ok low none" hidden class="small">Money already in your account when Freddie first trades counts toward the guarantee, the same as a new deposit.</p>
+<div data-dep="low none" hidden>
 <p>Deposit only money you can afford to lose beyond that guarantee. Freddie trades from your main Kalshi balance, so there's nothing to move after you deposit.</p>
 <table><thead><tr><th>Deposit</th><th>Amount</th></tr></thead><tbody>
 <tr><td>Minimum for Freddie</td><td>$50</td></tr>
@@ -309,6 +319,7 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 <tr><td>Wire</td><td>None, $1,000 minimum</td><td>Same day</td></tr>
 </tbody></table>
 <p class="small">If linking fails, turn off any VPN and try again in an hour or two. Source: <a href="https://help.kalshi.com/en/articles/13823793-link-a-bank-account" target="_blank" rel="noopener">Kalshi Help Center, Link A Bank Account</a>. Check the Kalshi app for current fees before depositing. You can continue while your deposit clears; Freddie waits for the cash to arrive.</p>
+</div>
 </template>
 
 <template id="t-settings">
@@ -474,7 +485,7 @@ const S=[
 {id:'how',p:'Part 3: Start Trading',t:'How Freddie Works'},
 {id:'mode',p:'Part 3: Start Trading',t:'Choose Your Mode',gate:()=>!!st.mode},
 {id:'risks',p:'Part 3: Start Trading',t:'Risks That Apply To Every Mode',gate:()=>riskLeft().length===0},
-{id:'deposit',p:'Part 3: Start Trading',t:'Deposit Money'},
+{id:'deposit',p:'Part 3: Start Trading',t:'Deposit Money',gate:()=>!!st.dep},
 {id:'settings',p:'Part 3: Start Trading',t:'Pick Your Settings'},
 {id:'terms',p:'Part 3: Start Trading',t:'The Fee And No Manual Trades',gate:()=>!!(st.agree&&st.agree['agree-fee']&&st.agree['agree-manual'])},
 {id:'ack',p:'Part 3: Start Trading',t:'Your Acknowledgment',gate:()=>!!st.ack},
@@ -515,6 +526,7 @@ function riskLeft(){const o=st.risks||[];return riskList().filter(t=>!o.includes
 function riskShow(){const w=$('riskleft');if(!w)return;const L=riskLeft();
  document.querySelectorAll('#body details summary').forEach(x=>{const d=(st.risks||[]).includes(x.textContent.replace(/^✓ /,''));if(d&&!x.textContent.startsWith('✓ '))x.textContent='✓ '+x.textContent});
  w.hidden=!L.length;w.innerHTML='<strong>Open every risk before you continue.</strong> Next turns on once you have read all of them. Still to open: '+L.join(', ')+'.'}
+function depShow(){document.querySelectorAll('#body [data-dep]').forEach(e=>e.hidden=!st.dep||!e.dataset.dep.split(' ').includes(st.dep))}
 function textRow(t){return '<li><code>'+t+'</code><button class="copy" data-copy="'+t+'">Copy</button></li>'}
 function nav(){let h='',last='';S.forEach((s,i)=>{if(!visible(s))return;if(s.p!==last){h+='<h3>'+s.p+'</h3>';last=s.p}
  const d=st.done.includes(s.id);h+='<button data-go="'+i+'" class="'+(i===st.i?'on ':'')+(d?'done':'')+'"><b>'+(d?'✓':'')+'</b>'+s.t+'</button>'});$('nav').innerHTML=h}
@@ -531,6 +543,7 @@ function show(focus){const s=S[st.i];
  if(s.id==='mode'&&st.mode)$('mode-'+st.mode).checked=true;
  if(s.id==='settings')highWarn();
  if(s.id==='risks')riskShow();
+ if(s.id==='deposit'){if(st.dep)$('dep-'+st.dep).checked=true;depShow()}
  if(s.id==='settings'){const m=st.set;$('s-mode').value=m.mode;$('s-bb').value=m.bb;$('s-largest').value=m.largest;$('s-bank').value=m.bank;$('s-bankamt').value=m.bankamt;$('s-stop').value=m.stop;$('bankrow').hidden=m.bank!=='amt'}
  if(s.id==='send'){$('sendbtn').href='https://t.me/FreddietheBetBot?start='+payload()}
  if(s.id==='ack')$('ack').checked=!!st.ack;
@@ -547,6 +560,7 @@ $('menu').addEventListener('click',()=>{const n=$('nav').classList.toggle('show'
 document.addEventListener('change',e=>{const t=e.target;
  if(t.classList.contains('need')){st.need=st.need||{};st.need[t.id]=t.checked}
  if(t.name==='have')st.have=t.value;
+ if(t.name==='dep'){st.dep=t.value;depShow()}
  if(t.name==='mode'){st.mode=t.value;st.set.mode=t.value}
  if(t.id==='ack')st.ack=t.checked;
  if(t.classList.contains('agree')){st.agree=st.agree||{};st.agree[t.id]=t.checked}
