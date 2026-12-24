@@ -190,9 +190,15 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
 <li>Ignore the menu on the left side of the page. Scroll down the main part of the Profile page until you reach the API Keys section.</li>
 <li>In the API Keys section, click Create New API Key.</li>
 <li>If Kalshi asks you to verify your location, allow it and continue.</li>
-<li>Name the key <strong>Bot Setup</strong>.</li>
-<li>If Kalshi shows permission options, leave full access selected. Freddie needs it for about a minute to make its own narrower key, then deletes this one.</li>
+<li>Fill in only the name, then click the button to create the key. Leave everything else on this window as Kalshi already has it, using the table below.</li>
 </ol></div>
+<table><thead><tr><th>On The Create Key Window</th><th>What To Do</th></tr></thead><tbody>
+<tr><td>Name</td><td>Type <strong>Bot Setup</strong>.</td></tr>
+<tr><td>Key type (Ed25519 or RSA)</td><td>Leave it as it is. Ed25519 is already selected.</td></tr>
+<tr><td>Public key box</td><td>Leave it empty. It's only for people who make their own keys.</td></tr>
+<tr><td>Permissions or access options</td><td>Leave them as they are, with full access selected. Freddie needs full access for about a minute to make its own narrower key, then deletes this one.</td></tr>
+<tr><td>Anything else</td><td>Leave it as Kalshi set it.</td></tr>
+</tbody></table>
 </template>
 
 <template id="t-shown">
